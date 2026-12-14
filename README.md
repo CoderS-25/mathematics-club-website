@@ -4,6 +4,7 @@ A single-page static website for the Mathematics Club at Rajagiri School of Engi
 
 ## Editing content
 All content lives in `index.html`:
+- **Registration links**: in `index.html`, find the comment `REGISTRATION LINKS` and paste each Google Form URL into that event's `reg:''` field. Until then the event shows "Registration opens soon".
 - **Events**: the `events` array in the script at the bottom. Each event has a title, type, dates (`start`, `end`), times (`t1`, `t2`), venue, description, contacts and a `reg` registration link (e.g. a Google Form). Events move from *Open* to *Closed* automatically after their end time.
 - **Reports**: the `reps` object (keyed by event id).
 - **Team**: the `faculty`, `leaders`, `heads` and `studentReps` arrays (Executive Committee 2026–27). Photos live in `assets/team/`; they were cropped from the committee poster, so swap in sharper photos with the same file names when you have them.

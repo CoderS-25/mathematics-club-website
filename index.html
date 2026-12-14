@@ -181,6 +181,10 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .poster svg{display:block;width:100%;height:100%}
 .poster .stat{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(22,12,42,.85)}
 .stat.open{color:#7be0c3}.stat.closed{color:var(--mute)}
+.soon{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed rgba(224,176,74,.55);color:var(--sun);font-size:14px;font-weight:600}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.soon::before{animation:none}}
 .poster.art{background:#f5e6d0}
 .poster.art img{display:block;width:100%;height:100%;object-fit:contain}
 .pz{color:var(--mute)}
@@ -636,6 +640,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = {acc:'#e0b04a', chalk:'#c9b3f5', sun:'#f2cf74', mint:'#7be0c3', ink:'#f4effc', bg:'#170d2c'};
 
 /* ---------- data (sample) ---------- */
+// REGISTRATION LINKS: paste each Google Form link into that event's reg:'' field below.
+// While reg is empty, the card shows "Registration opens soon" instead of a Register button.
 const events = [
  {id:'reel-making', title:'Math in Motion: Reel Making Competition', type:'Ramanujan Day · Competition', img:'assets/events/reel.webp', motif:'lissajous', hue:C.acc,
   start:'2026-12-19', end:'2026-12-19', t1:'23:59', t2:'23:59', deadline:true, venue:'',
@@ -762,7 +768,7 @@ const card = e => `<article class="ev-card">
   <div class="meta">${metaRows(e)}</div>
   <div class="actions">
    <button class="btn" data-more="${e.id}">Read more</button>
-   ${e.open ? `<button class="btn pri" data-reg="${e.id}">Register</button>` : ''}
+   ${e.open ? (e.reg ? `<a class="btn pri" href="${esc(e.reg)}" target="_blank" rel="noopener">Register</a>` : `<span class="soon">Registration opens soon</span>`) : ''}
   </div>
  </div>
 </article>`;
@@ -788,7 +794,7 @@ const openDlg = (e, reg) => {
   <p class="full">${esc(e.blurb)}</p>
   ${e.more.length ? `<ul>${e.more.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
   <div class="meta">${metaRows(e)}</div>
-  ${e.open ? (e.reg ? `<a class="btn pri" href="${esc(e.reg)}" target="_blank" rel="noopener">Open registration form</a>` : `<p class="out" style="color:var(--sun)">Registration link coming soon. Follow <a href="https://www.instagram.com/rset.mathsclub/">@rset.mathsclub</a> for updates.</p>`) : ''}
+  ${e.open ? (e.reg ? `<a class="btn pri" href="${esc(e.reg)}" target="_blank" rel="noopener">Open registration form</a>` : `<p><span class="soon">Registration opens soon</span></p><p class="full" style="font-size:15px">Follow <a href="https://www.instagram.com/rset.mathsclub/">@rset.mathsclub</a> for the announcement.</p>`) : ''}
   ${e.type.startsWith('Ramanujan Day') ? `<details class="pz"><summary>View the Ramanujan Day poster</summary><img src="assets/events/ramanujan-day.webp" alt="Ramanujan Day poster listing all three events" loading="lazy"></details>` : ''}
  </div>`;
  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
