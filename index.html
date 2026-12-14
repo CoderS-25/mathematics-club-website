@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSET Mathematics Club</title>
-<meta name="claude:search" content="The RSET Mathematics Club website with home, about, events, team, gallery, reports and contact sections. Visitors browse open and closed events, read details, see the faculty and student leads on flip cards, read annual reports, find the campus map and try a problem of the week. Each menu item opens its own page. Includes the 2026–27 executive committee. Deep purple graph-paper look with gold accents, the club crest, a live epicycle drawing and generative math posters. Similar to a student club or event registration site.">
+<meta name="claude:search" content="The RSET Mathematics Club website with home, about, events, team, gallery, reports and contact sections. Visitors browse the Ramanujan Day events, open and closed events, read details, see the faculty and student leads on flip cards, read annual reports, find the campus map and try a problem of the week. Each menu item opens its own page. Includes the 2026–27 executive committee. Deep purple graph-paper look with gold accents, the club crest, a live epicycle drawing and generative math posters. Similar to a student club or event registration site.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +116,7 @@ nav a.on{background:var(--ink);color:var(--bg)}
 /* page headers */
 main > section:not(#home){min-height:calc(100svh - 120px)}
 main > section:not(#home) .head{flex-direction:column;align-items:center;text-align:center;margin-bottom:48px}
-main > section:not(#home) .head > div{display:flex;flex-direction:column;align-items:center}
+main > section:not(#home) .head > div:first-child{display:flex;flex-direction:column;align-items:center}
 main > section:not(#home) .head h2{font-size:clamp(40px,6.4vw,80px);margin-top:16px}
 main > section:not(#home) .head p{margin-inline:auto}
 .head .kicker{margin-bottom:0}
@@ -168,7 +168,7 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .why div{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:rgba(224,176,74,.1);border:1px solid rgba(224,176,74,.3);font-weight:600}
 .why i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#1e1030;font-family:var(--serif);font-style:normal;font-size:20px}
 /* events */
-.tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;width:100%}
 .tab{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
 .tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#1e1030}
 .tab .count{background:rgba(201,179,245,.15)}
@@ -181,6 +181,11 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .poster svg{display:block;width:100%;height:100%}
 .poster .stat{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(22,12,42,.85)}
 .stat.open{color:#7be0c3}.stat.closed{color:var(--mute)}
+.poster.art{background:#f5e6d0}
+.poster.art img{display:block;width:100%;height:100%;object-fit:contain}
+.pz{color:var(--mute)}
+.pz summary{cursor:pointer;color:var(--chalk);min-height:44px;display:flex;align-items:center}
+.pz img{display:block;width:100%;max-width:520px;margin:8px auto 0;border-radius:14px}
 .ev-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .ev-type{font-size:13px;font-weight:600;color:var(--chalk)}
 .ev-body h3{margin-top:-6px}
@@ -332,6 +337,15 @@ footer p{color:var(--mute);font-size:15px}
 .soc{display:flex;gap:10px;margin-top:16px}
 .soc a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--ink)}
 .soc svg{width:20px;height:20px}
+.fbrand{display:flex;flex-direction:column;align-items:flex-start}
+.fmark img{display:block;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(224,176,74,.6),0 0 0 6px rgba(224,176,74,.08),0 14px 40px -12px rgba(224,176,74,.45)}
+.fname{margin-top:18px;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1;color:var(--ink)}
+.fdept{margin-top:6px;font-size:13px;color:var(--mute);line-height:1.5;max-width:30em}
+.frule{display:block;width:56px;height:2px;margin:18px 0 16px;background:linear-gradient(90deg,var(--acc),rgba(224,176,74,0))}
+.fquote{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4;color:#e9dcff;max-width:22em}
+.fbrand .soc{margin-top:22px}
+.fbrand .soc a{border-radius:50%;border-color:rgba(224,176,74,.4);color:var(--sun)}
+.fbrand .soc a:hover{background:rgba(224,176,74,.12);color:var(--ink)}
 .legal{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--mute);font-size:14px}
 .legal i{font-family:var(--serif)}
 @media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
@@ -388,7 +402,7 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
   <div class="hero-in wrap">
    <span class="kicker">Department of Mathematics · RSET</span>
    <h1><span>Think.</span> <span>Solve.</span> <span>Discover.</span></h1>
-   <p class="lede"><b>More than just maths.</b> We are the RSET Mathematics Club: quizzes, competitions, games and sessions that take mathematics beyond the classroom.</p>
+   <p class="lede">We are the <b>RSET Mathematics Club</b>, where quizzes, competitions, games and sessions take mathematics beyond the classroom.</p>
    <div class="ctas">
     <a class="btn pri" href="#about">Explore</a>
     <a class="btn" href="#events">Open events <span class="count" id="heroCount">0</span></a>
@@ -481,7 +495,7 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    </div>
   </div>
   <div class="grid" id="evGrid" role="tabpanel"></div>
-  <p class="sample">Sample events, dates and contacts for the preview. Status switches from open to closed automatically once an event ends.</p>
+  <p class="sample">Events move to the Closed tab automatically once they end.</p>
  </div>
 </section>
 
@@ -538,7 +552,6 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
   </div>
   <h3 style="margin-bottom:16px">Event reports</h3>
   <div class="reports" id="repList"></div>
-  <p class="sample">Sample report summaries for the preview.</p>
  </div>
 </section>
 
@@ -559,10 +572,10 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
     <div class="cline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><div><small>LinkedIn</small><a href="https://www.linkedin.com/company/rset-mathematics-club/">RSET Mathematics Club</a></div></div>
     <div class="keyc">
      <small>Club contacts</small>
-     <div><b>Dr. P R Neethu</b> · Faculty Coordinator<br><a href="mailto:neethupr@rajagiritech.edu.in">neethupr@rajagiritech.edu.in</a> · +91 94008 59608</div>
-     <div><b>Ms. Nella Jeena Jacob</b> · Faculty Coordinator<br><a href="mailto:nellaj@rajagiritech.edu.in">nellaj@rajagiritech.edu.in</a> · +91 97448 44739</div>
-     <div><b>Sourav V P</b> · Chairman<br><a href="mailto:u2301204@rajagiri.edu.in">u2301204@rajagiri.edu.in</a> · +91 97780 82011</div>
-     <div><b>Naveena Joy</b> · Vice Chairman<br><a href="mailto:u2309050@rajagiri.edu.in">u2309050@rajagiri.edu.in</a> · +91 73066 80070</div>
+     <div><b>Dr. P R Neethu</b> · Faculty Coordinator<br><a href="mailto:neethupr@rajagiritech.edu.in">neethupr@rajagiritech.edu.in</a></div>
+     <div><b>Ms. Nella Jeena Jacob</b> · Faculty Coordinator<br><a href="mailto:nellaj@rajagiritech.edu.in">nellaj@rajagiritech.edu.in</a></div>
+     <div><b>Sourav V P</b> · Chairman<br><a href="mailto:u2301204@rajagiri.edu.in">u2301204@rajagiri.edu.in</a></div>
+     <div><b>Naveena Joy</b> · Vice Chairman<br><a href="mailto:u2309050@rajagiri.edu.in">u2309050@rajagiri.edu.in</a></div>
     </div>
     <div class="qrs">
      <a href="mailto:mathsclub@rajagiritech.edu.in"><img src="assets/qr-email.png" alt="QR code for the club email" width="120" height="120"><span>Email</span></a>
@@ -592,12 +605,12 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
 <footer>
  <div class="wrap">
   <div class="fgrid">
-   <div>
-    <a class="brand" href="#home" style="margin:0 0 14px">
-     <img src="assets/logo.webp" width="52" height="52" alt="" style="border-radius:50%;display:block">
-     <span><b>Mathematics Club</b><small>RSET, Kochi</small></span>
-    </a>
-    <p>More than just maths. Quizzes, competitions, games and sessions from the Department of Mathematics, RSET.</p>
+   <div class="fbrand">
+    <a href="#home" class="fmark" aria-label="RSET Mathematics Club home"><img src="assets/logo.webp" width="84" height="84" alt=""></a>
+    <div class="fname">RSET Mathematics Club</div>
+    <div class="fdept">Department of Mathematics · Rajagiri School of Engineering &amp; Technology</div>
+    <span class="frule" aria-hidden="true"></span>
+    <p class="fquote">Curiosity, proof, and the quiet joy of a problem well solved.</p>
     <div class="soc">
      <a href="https://www.instagram.com/rset.mathsclub/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
      <a href="https://www.linkedin.com/company/rset-mathematics-club/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.6v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg></a>
@@ -624,37 +637,18 @@ const C = {acc:'#e0b04a', chalk:'#c9b3f5', sun:'#f2cf74', mint:'#7be0c3', ink:'#
 
 /* ---------- data (sample) ---------- */
 const events = [
- {id:'integration-bee', title:'Integration Bee 2026', type:'Contest', motif:'integral', hue:C.acc,
-  start:'2026-12-18', end:'2026-12-18', t1:'15:30', t2:'17:30', venue:'Maths Seminar Hall, Block A',
-  blurb:'Head-to-head integration duels, one integral at a time, on the big screen. Fastest correct answer moves on. Calculus I is all you need to enter.',
-  more:['Individual knockout, 3 minutes per integral','Practice set shared after registration','Certificates for all finalists'],
-  people:[['Aditi Menon','+91 55555 01001'],['Rahul Nair','+91 55555 01002']], reg:''},
- {id:'prime-hunt', title:'Prime Hunt: A Cipher Trail', type:'Treasure hunt', motif:'ulam', hue:C.sun,
-  start:'2027-01-09', end:'2027-01-09', t1:'10:00', t2:'13:00', venue:'Campus wide, starts at Library foyer',
-  blurb:'Crack number-theory ciphers hidden around campus. Each clue is a prime, a modulus or a pattern; teams of three race to the final lock.',
-  more:['Teams of 2 to 3','Bring a phone and a pencil','Refreshments at the finish'],
-  people:[['Sneha Joseph','+91 55555 01003'],['Arjun Pillai','+91 55555 01004']], reg:''},
- {id:'fractals-workshop', title:'Fractals with Python', type:'Workshop', motif:'sierpinski', hue:C.chalk,
-  start:'2027-01-23', end:'2027-01-24', t1:'14:00', t2:'16:30', venue:'Computer Lab 2, 1st Floor',
-  blurb:'Two afternoons of drawing Sierpinski triangles, Koch snowflakes and the Mandelbrot set from scratch, then measuring their fractional dimension.',
-  more:['Laptop with Python 3 required','No prior plotting experience needed','Notebook shared after the session'],
-  people:[['Nikhil Varghese','+91 55555 01005']], reg:''},
- {id:'golden-ratio-talk', title:'The Golden Ratio, Fact and Myth', type:'Talk', motif:'golden', hue:C.sun,
-  start:'2026-11-20', end:'2026-11-20', t1:'16:00', t2:'17:00', venue:'Maths Seminar Hall, Block A',
-  blurb:'Where φ really shows up in nature and art, and where the claims fall apart under a ruler.',
-  more:['Open Q&A after the talk'], people:[['Aditi Menon','+91 55555 01001']], reg:''},
- {id:'puzzle-relay', title:'Puzzle Relay', type:'Contest', motif:'cardioid', hue:C.acc,
-  start:'2026-10-08', end:'2026-10-08', t1:'15:00', t2:'17:00', venue:'Open Air Theatre',
-  blurb:'Five stations, five puzzles, one baton. Logic grids, dissections and a final geometry sprint.',
-  more:['Teams of 5'], people:[['Rahul Nair','+91 55555 01002']], reg:''},
- {id:'game-theory-night', title:'Game Theory Night', type:'Social', motif:'lissajous', hue:C.chalk,
-  start:'2026-09-12', end:'2026-09-12', t1:'18:00', t2:'20:30', venue:'Student Centre',
-  blurb:'Prisoner’s dilemma tournaments, Nim strategy battles and auctions that show why the winner often overpays.',
-  more:['Board games provided'], people:[['Sneha Joseph','+91 55555 01003']], reg:''},
- {id:'fibonacci-fest', title:'Fibonacci Fest', type:'Festival', motif:'tree', hue:C.mint,
-  start:'2026-08-21', end:'2026-08-22', t1:'09:30', t2:'16:00', venue:'Main Auditorium',
-  blurb:'The club’s annual two-day fest: quiz, poster contest, speed maths and a guest lecture.',
-  more:['Inter-college participation'], people:[['Arjun Pillai','+91 55555 01004']], reg:''}
+ {id:'reel-making', title:'Math in Motion: Reel Making Competition', type:'Ramanujan Day · Competition', img:'assets/events/reel.webp', motif:'lissajous', hue:C.acc,
+  start:'2026-12-19', end:'2026-12-19', t1:'23:59', t2:'23:59', deadline:true, venue:'',
+  blurb:'Lights, camera, action! Make a reel that explains any engineering concept using mathematics.',
+  team:'2–3 members', who:'', more:['Challenge: explain any engineering concept using mathematics','Last date for submission: 19 December 2026'], people:[], reg:''},
+ {id:'ramanujan-caricature', title:'Ramanujan Caricature Competition', type:'Ramanujan Day · Competition', img:'assets/events/caricature.webp', motif:'golden', hue:C.sun,
+  start:'2026-12-22', end:'2026-12-22', t1:'12:00', t2:'13:00', venue:'',
+  blurb:'Draw Srinivasa Ramanujan your way: a caricature competition to celebrate National Mathematics Day.',
+  team:'', who:'S4 and S6 students', more:[], people:[], reg:''},
+ {id:'ramanujan-storytelling', title:'Storytelling Presentation on the Biography of Ramanujan', type:'Ramanujan Day · Presentation', img:'assets/events/storytelling.webp', motif:'integral', hue:C.chalk,
+  start:'2026-12-22', end:'2026-12-22', t1:'13:00', t2:'14:00', venue:'Multimedia Hall',
+  blurb:'Tell the story of Ramanujan’s life and mathematics as a team, in a storytelling presentation.',
+  team:'2–3 members', who:'S2 and S8 students', more:[], people:[], reg:''}
 ];
 const faculty = [
  {n:'Dr. P R Neethu', r:'Faculty Coordinator', mail:'neethupr@rajagiritech.edu.in'},
@@ -756,18 +750,16 @@ const closedEv = events.filter(e => !e.open).sort((a,b) => b.s - a.s);
 $('#cOpen').textContent = openEv.length; $('#cClosed').textContent = closedEv.length; $('#heroCount').textContent = openEv.length;
 let tab = 'open';
 const dateLine = e => e.start === e.end ? fmtD(e.s) : `${fmtD(e.s)} – ${fmtD(e.e)}`;
+const timeLine = e => e.deadline ? `Last date for submission: ${fmtD(e.s)}` : `${fmtT(e.s)} – ${fmtT(e.e)}`;
+const metaRows = e => `${e.deadline ? '' : `<div>${ico.cal}<span>${dateLine(e)}</span></div>`}<div>${ico.clock}<span>${timeLine(e)}</span></div>${e.venue ? `<div>${ico.pin}<span>${esc(e.venue)}</span></div>` : ''}${e.who ? `<div>${ico.user}<span>Participants: ${esc(e.who)}</span></div>` : ''}${e.team ? `<div>${ico.user}<span>Team: ${esc(e.team)}</span></div>` : ''}`;
+const art = e => e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy">` : poster(e.motif, e.hue);
 const card = e => `<article class="ev-card">
- <div class="poster">${poster(e.motif, e.hue)}<span class="stat ${e.open?'open':'closed'}">${e.open?'Registrations open':'Closed'}</span></div>
+ <div class="poster${e.img ? ' art' : ''}">${art(e)}<span class="stat ${e.open?'open':'closed'}">${e.open ? (e.deadline ? 'Submissions open' : 'Registrations open') : 'Closed'}</span></div>
  <div class="ev-body">
   <span class="ev-type">${esc(e.type)}</span>
   <h3>${esc(e.title)}</h3>
   <p class="blurb">${esc(e.blurb)}</p>
-  <div class="meta">
-   <div>${ico.cal}<span>${dateLine(e)}</span></div>
-   <div>${ico.clock}<span>${fmtT(e.s)} – ${fmtT(e.e)}</span></div>
-   <div>${ico.pin}<span>${esc(e.venue)}</span></div>
-  </div>
-  <p class="ppl">Contact: ${e.people.map(p => `<b>${esc(p[0])}</b> ${esc(p[1])}`).join(' · ')}</p>
+  <div class="meta">${metaRows(e)}</div>
   <div class="actions">
    <button class="btn" data-more="${e.id}">Read more</button>
    ${e.open ? `<button class="btn pri" data-reg="${e.id}">Register</button>` : ''}
@@ -790,14 +782,14 @@ renderEvents();
 /* dialog */
 const dlg = $('#dlg');
 const openDlg = (e, reg) => {
- $('#dlgIn').innerHTML = `<div class="poster">${poster(e.motif, e.hue)}</div><div class="dlg-body">
-  <span class="ev-type">${esc(e.type)} · ${e.open?'Registrations open':'Closed'}</span>
+ $('#dlgIn').innerHTML = `<div class="poster${e.img ? ' art' : ''}">${art(e)}</div><div class="dlg-body">
+  <span class="ev-type">${esc(e.type)} · ${e.open ? (e.deadline ? 'Submissions open' : 'Registrations open') : 'Closed'}</span>
   <h3 id="dlgTitle">${esc(e.title)}</h3>
   <p class="full">${esc(e.blurb)}</p>
-  <ul>${e.more.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
-  <div class="meta"><div>${ico.cal}<span>${dateLine(e)}</span></div><div>${ico.clock}<span>${fmtT(e.s)} – ${fmtT(e.e)}</span></div><div>${ico.pin}<span>${esc(e.venue)}</span></div></div>
-  <div class="meta">${e.people.map(p => `<div>${ico.user}<span><b>${esc(p[0])}</b> · ${esc(p[1])}</span></div>`).join('')}</div>
-  ${e.open ? (e.reg ? `<a class="btn pri" href="${esc(e.reg)}" target="_blank" rel="noopener">Open registration form</a>` : `<p class="out" style="color:var(--sun)">${reg ? 'The registration form link will be added here before launch.' : 'Registration form link coming soon.'}</p>`) : ''}
+  ${e.more.length ? `<ul>${e.more.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+  <div class="meta">${metaRows(e)}</div>
+  ${e.open ? (e.reg ? `<a class="btn pri" href="${esc(e.reg)}" target="_blank" rel="noopener">Open registration form</a>` : `<p class="out" style="color:var(--sun)">Registration link coming soon. Follow <a href="https://www.instagram.com/rset.mathsclub/">@rset.mathsclub</a> for updates.</p>`) : ''}
+  ${e.type.startsWith('Ramanujan Day') ? `<details class="pz"><summary>View the Ramanujan Day poster</summary><img src="assets/events/ramanujan-day.webp" alt="Ramanujan Day poster listing all three events" loading="lazy"></details>` : ''}
  </div>`;
  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 };
@@ -821,13 +813,13 @@ const dos = [
 $('#dos').innerHTML = dos.map(([i,t,p]) => `<div><b><i>${i}</i>${esc(t)}</b><p>${esc(p)}</p></div>`).join('');
 
 /* home: coming up */
-$('#upList').innerHTML = openEv.length ? openEv.slice(0,3).map(e => `<div class="uprow"><div class="d">${e.s.getDate()}<small>${e.s.toLocaleDateString('en-IN',{month:'short', year:'numeric'})}</small></div><div><b>${esc(e.title)}</b><p>${esc(e.type)} · ${fmtT(e.s)} · ${esc(e.venue)}</p></div><button class="btn" data-more="${e.id}">Details</button></div>`).join('') : '<div class="empty">No upcoming events right now. Follow us on Instagram for announcements.</div>';
+$('#upList').innerHTML = openEv.length ? openEv.slice(0,3).map(e => `<div class="uprow"><div class="d">${e.s.getDate()}<small>${e.s.toLocaleDateString('en-IN',{month:'short', year:'numeric'})}</small></div><div><b>${esc(e.title)}</b><p>${esc(e.type)} · ${e.deadline ? 'Submit by ' + fmtD(e.s) : fmtT(e.s) + (e.venue ? ' · ' + esc(e.venue) : '')}</p></div><button class="btn" data-more="${e.id}">Details</button></div>`).join('') : '<div class="empty">No upcoming events right now. Follow us on Instagram for announcements.</div>';
 $('#upList').addEventListener('click', ev => { const b = ev.target.closest('[data-more]'); if (b) openDlg(events.find(x => x.id === b.dataset.more)); });
 
 /* next event countdown */
 const nxt = openEv.find(e => e.s > now);
 if (nxt) {
- $('#next').hidden = false; $('#nextName').textContent = `${nxt.title} · ${nxt.s.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`;
+ $('#next').hidden = false; $('#nextName').textContent = `${nxt.deadline ? 'Submissions close: ' : ''}${nxt.title} · ${nxt.s.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`;
  const tick = () => { let d = Math.max(0, nxt.s - new Date()); const u = [['days',864e5],['hrs',36e5],['min',6e4]].map(([l,ms]) => { const v = Math.floor(d/ms); d -= v*ms; return `<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`; }); $('#clock').innerHTML = u.join(''); };
  tick(); setInterval(tick, 30000);
 }
@@ -887,13 +879,7 @@ const pastEv = [
 $('#pev').innerHTML = pastEv.map((e,i) => `<article class="pe${e.flag ? ' flag' : ''}"><div class="ph">${e.photo ? `<img src="${esc(e.photo)}" alt="" loading="lazy">` : poster(e.m, e.h)}<span class="n">${String(i+1).padStart(2,'0')}</span></div><div class="bd"><span class="cat">${esc(e.cat)}</span><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></div></article>`).join('');
 
 /* ---------- reports ---------- */
-const reps = {
- 'golden-ratio-talk':'A packed seminar hall measured spirals on sunflowers and pinecones, then tested famous “golden” buildings against their real proportions.',
- 'puzzle-relay':'Teams rotated through five puzzle stations. The geometry dissection round decided the winner by under a minute.',
- 'game-theory-night':'A round-robin prisoner’s dilemma showed cooperative strategies winning over time; the sealed-bid auction ran on chocolate.',
- 'fibonacci-fest':'Two days of quizzes, posters and speed maths with participants from other colleges, closing with a guest lecture.'
-};
-$('#repList').innerHTML = closedEv.map(e => `<div class="rep"><div class="d">${e.s.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}<small>${e.s.getFullYear()}</small></div><div><b>${esc(e.title)}</b><p>${esc(reps[e.id] || e.blurb)}</p></div><button class="btn" data-more="${e.id}">Details</button></div>`).join('');
+$('#repList').innerHTML = closedEv.length ? closedEv.map(e => `<div class="rep"><div class="d">${e.s.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}<small>${e.s.getFullYear()}</small></div><div><b>${esc(e.title)}</b><p>${esc(e.blurb)}</p></div><button class="btn" data-more="${e.id}">Details</button></div>`).join('') : '<div class="empty">A short report will appear here after each event.</div>';
 const annual = [
  {y:'2025–26', file:''},
  {y:'2024–25', file:''}
