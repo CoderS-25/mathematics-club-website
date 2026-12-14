@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSET Mathematics Club</title>
-<meta name="claude:search" content="The RSET Mathematics Club website with home, about, events, team, gallery, reports and contact sections. Visitors browse open and closed events, read details, see the faculty and student leads on flip cards, read annual reports, find the campus map and try a problem of the week. Deep purple graph-paper look with gold accents, the club crest, a live epicycle drawing and generative math posters. Similar to a student club or event registration site.">
+<meta name="claude:search" content="The RSET Mathematics Club website with home, about, events, team, gallery, reports and contact sections. Visitors browse open and closed events, read details, see the faculty and student leads on flip cards, read annual reports, find the campus map and try a problem of the week. Each menu item opens its own page. Deep purple graph-paper look with gold accents, the club crest, a live epicycle drawing and generative math posters. Similar to a student club or event registration site.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,12 +50,7 @@ nav a.on{background:var(--ink);color:var(--bg)}
 }
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,90px)}
 .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(224,176,74,.14);color:#f2cf74;font-weight:600;font-size:14px}
-.hero h1{font-size:clamp(46px,7.2vw,92px);letter-spacing:-.01em;margin:18px 0 18px}
-.hero h1 i{font-weight:500}
-.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--chalk)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1e1030;box-shadow:0 10px 30px -10px rgba(224,176,74,.7)}
@@ -68,13 +63,49 @@ nav a.on{background:var(--ink);color:var(--bg)}
 .clock div{text-align:center}
 .clock b{display:block;font-family:var(--serif);font-size:28px;line-height:1;color:var(--sun)}
 .clock span{font-size:13px;color:var(--mute)}
-.stage{position:relative;aspect-ratio:1/1;border-radius:28px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,#2a1850 0,#170d2c 70%);overflow:hidden}
-#epi{width:100%;height:100%;display:block}
-.stage figcaption{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
-.formula{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.8vw,19px);color:var(--ink);background:rgba(22,12,42,.75);padding:6px 12px;border-radius:10px}
-.stage .btn{min-height:44px;padding:0 16px;font-size:14px;background:rgba(22,12,42,.8)}
-.stage .note{position:absolute;top:14px;left:16px;font-size:13px;color:var(--mute)}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stage{max-width:520px;width:100%;margin-inline:auto}}
+.hero .next{margin-inline:auto;text-align:left}
+.hero{position:relative;min-height:calc(100svh - 72px);display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(58,35,102,.75),rgba(22,12,42,0) 70%)}
+#epi{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.6}
+.hero-in{position:relative;padding-block:72px 150px;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,116px);letter-spacing:-.01em;margin:22px 0 20px;line-height:1}
+.hero h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.35s}.hero h1 span:nth-child(3){animation-delay:.7s;color:var(--sun)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.lede{font-size:clamp(17px,1.7vw,20px);color:var(--mute);max-width:38em}
+.lede b{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;justify-content:center}
+.curvebar{position:absolute;right:max(16px,4vw);bottom:96px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.formula{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.6vw,18px);color:var(--ink);background:rgba(22,12,42,.75);padding:6px 12px;border-radius:10px}
+.curvebar .btn{min-height:44px;padding:0 16px;font-size:14px;background:rgba(22,12,42,.8)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:80px;display:block}
+.down{position:absolute;bottom:22px;left:50%;translate:-50% 0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(max-width:700px){.curvebar{position:static;justify-content:center;margin-top:24px}.hero-in{padding-bottom:110px}}
+.more h2{font-size:clamp(28px,3.4vw,40px)}
+.hm-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hm-head a{font-weight:600;text-decoration:none}
+.up{display:grid;gap:12px;margin-bottom:64px}
+.uprow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.uprow .d{font-family:var(--serif);font-size:30px;line-height:1;color:var(--sun);text-align:center}
+.uprow .d small{display:block;font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:4px}
+.uprow b{font-size:18px}
+.uprow p{color:var(--mute);font-size:15px}
+.uprow .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:600px){.uprow{grid-template-columns:72px minmax(0,1fr)}.uprow .btn{grid-column:1/-1}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.tile{position:relative;display:block;padding:24px 22px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:rgba(224,176,74,.55)}
+.tile b{display:block;font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.tile p{color:var(--mute);font-size:15px}
+.tile i{position:absolute;right:16px;top:6px;font-family:var(--serif);font-size:64px;color:rgba(224,176,74,.22)}
+.tile span{display:inline-block;margin-top:14px;color:var(--sun);font-weight:600;font-size:15px}
+/* page headers */
+main > section:not(#home){min-height:calc(100svh - 72px)}
+main > section:not(#home) .head{flex-direction:column;align-items:center;text-align:center;margin-bottom:48px}
+main > section:not(#home) .head > div{display:flex;flex-direction:column;align-items:center}
+main > section:not(#home) .head h2{font-size:clamp(40px,6.4vw,80px);margin-top:16px}
+main > section:not(#home) .head p{margin-inline:auto}
+.head .kicker{margin-bottom:0}
 
 /* shared section head */
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:36px}
@@ -99,6 +130,11 @@ nav a.on{background:var(--ink);color:var(--bg)}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.pillars{grid-template-columns:minmax(0,1fr)}}
 
+.crest{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.crest img{width:clamp(140px,20vw,240px);height:auto;border-radius:50%;box-shadow:0 0 0 6px rgba(224,176,74,.25)}
+.crest h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.crest p{color:var(--mute);max-width:40em}
+@media(max-width:640px){.crest{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.crest .ctas{justify-content:center!important}}
 /* events */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tab{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
@@ -234,7 +270,7 @@ dialog h3{font-size:clamp(26px,3vw,34px)}
 dialog .full{color:var(--mute)}
 dialog ul{margin:0;padding-left:20px;color:var(--mute)}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ev-card{transition:none}.ev-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero h1 span,.down{animation:none}.tile{transition:none}html{scroll-behavior:auto}.ev-card{transition:none}.ev-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -262,35 +298,46 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
 </header>
 
 <main>
-<section id="home" class="wrap hero">
- <div>
-  <span class="kicker">Rajagiri School of Engineering &amp; Technology</span>
-  <h1>Mathematics <i>Club</i></h1>
-  <p class="lede">Contests, puzzle nights, talks and workshops for everyone who likes to ask “why does that work?”. Browse what is coming up, register in a click, and come think with us.</p>
-  <div class="ctas">
-   <a class="btn pri" href="#events">Open events <span class="count" id="heroCount">0</span></a>
-   <a class="btn" href="#about">About the club</a>
+<section id="home" data-t="Home">
+ <div class="hero">
+  <canvas id="epi" aria-hidden="true"></canvas>
+  <div class="hero-in wrap">
+   <span class="kicker">Rajagiri School of Engineering &amp; Technology</span>
+   <h1><span>Think.</span> <span>Prove.</span> <span>Discover.</span></h1>
+   <p class="lede">We are the <b>RSET Mathematics Club</b>. Contests, puzzle nights, talks and workshops for everyone who likes to ask “why does that work?”.</p>
+   <div class="ctas">
+    <a class="btn pri" href="#about">Explore</a>
+    <a class="btn" href="#events">Open events <span class="count" id="heroCount">0</span></a>
+   </div>
+   <div class="next" id="next" hidden>
+    <div><div class="lbl">Next up</div><div class="ev" id="nextName"></div></div>
+    <div class="clock" id="clock"></div>
+   </div>
+   <div class="curvebar"><span class="formula" id="formula"></span><button class="btn" id="newCurve" type="button">New curve</button></div>
   </div>
-  <div class="next" id="next" hidden>
-   <div><div class="lbl">Next up</div><div class="ev" id="nextName"></div></div>
-   <div class="clock" id="clock"></div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C240 10 480 10 720 40S1200 80 1440 30V80H0Z" fill="#160c2a"/><path d="M0 50C240 10 480 10 720 40S1200 80 1440 30" fill="none" stroke="#e0b04a" stroke-width="2" stroke-dasharray="90 160" opacity=".8"/></svg>
+  <a class="down" href="#upcoming" aria-label="Scroll down"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
+ </div>
+ <div class="wrap band more" id="upcoming">
+  <div class="hm-head"><h2>Coming up</h2><a href="#events">All events →</a></div>
+  <div class="up" id="upList"></div>
+  <div class="hm-head"><h2>Explore the club</h2></div>
+  <div class="tiles">
+   <a class="tile" href="#about"><i>π</i><b>About</b><p>Who we are and the problem of the week.</p><span>Open →</span></a>
+   <a class="tile" href="#team"><i>∑</i><b>Team</b><p>The faculty and students behind the club.</p><span>Open →</span></a>
+   <a class="tile" href="#gallery"><i>φ</i><b>Gallery</b><p>Moments from our events.</p><span>Open →</span></a>
+   <a class="tile" href="#reports"><i>∫</i><b>Reports</b><p>Annual and event reports.</p><span>Open →</span></a>
+   <a class="tile" href="#contact"><i>∞</i><b>Contact</b><p>Email, socials and where to find us.</p><span>Open →</span></a>
   </div>
  </div>
- <figure class="stage" style="margin:0">
-  <canvas id="epi" aria-label="Animated epicycles tracing a closed curve"></canvas>
-  <span class="note">Spinning circles, adding up</span>
-  <figcaption>
-   <span class="formula" id="formula"></span>
-   <button class="btn" id="newCurve" type="button">New curve</button>
-  </figcaption>
- </figure>
 </section>
 
-<section id="about" class="band alt">
+<section id="about" data-t="About" class="band alt">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2>About the club</h2>
+    <span class="kicker">About us</span>
+    <h2>Mathematics at RSET</h2>
     <p>We are a student-run community that makes mathematics social. Beginners and olympiad veterans sit at the same table, and every event is open to all departments.</p>
    </div>
   </div>
@@ -324,14 +371,23 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
     <details><summary>Hint</summary><p style="margin-top:8px">Write out the last digits of 7, 7², 7³, 7⁴, 7⁵. Notice a cycle? Then look at 2026 mod 4.</p></details>
    </div>
   </div>
+  <div class="crest">
+   <img src="assets/logo.webp" alt="RSET Mathematics Club crest" width="260" height="260">
+   <div>
+    <h3>Our crest</h3>
+    <p>The compass stands for construction and proof, the infinity loop for curiosity that never runs out, and the open book for learning together. Purple and gold carry through everything the club makes.</p>
+    <div class="ctas" style="justify-content:flex-start"><a class="btn pri" href="#events">See our events</a><a class="btn" href="#team">Meet the team</a></div>
+   </div>
+  </div>
  </div>
 </section>
 
-<section id="events" class="band">
+<section id="events" data-t="Events" class="band">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2>Events</h2>
+    <span class="kicker">Events</span>
+    <h2>Our events</h2>
     <p>Open events take registrations now. Closed ones stay here with their details, so you can see what the club has been up to.</p>
    </div>
    <div class="tabs" role="tablist" aria-label="Event status">
@@ -345,11 +401,12 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
  </div>
 </section>
 
-<section id="team" class="band alt">
+<section id="team" data-t="Team" class="band alt">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2>The team</h2>
+    <span class="kicker">Team</span>
+    <h2>Meet the team</h2>
     <p>The faculty who guide the club and the student leads who run it. Hover or tap a card to read more.</p>
    </div>
   </div>
@@ -357,11 +414,12 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
  </div>
 </section>
 
-<section id="gallery" class="band">
+<section id="gallery" data-t="Gallery" class="band">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2>Gallery</h2>
+    <span class="kicker">Gallery</span>
+    <h2>Moments and memories</h2>
     <p>Moments from past events. Each tile will hold a photo; for now each shows the maths behind the event.</p>
    </div>
    <div class="galnav"><button id="gPrev" aria-label="Previous">‹</button><button id="gNext" aria-label="Next">›</button></div>
@@ -370,10 +428,11 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
  </div>
 </section>
 
-<section id="reports" class="band alt">
+<section id="reports" data-t="Reports" class="band alt">
  <div class="wrap">
   <div class="head">
    <div>
+    <span class="kicker">Reports</span>
     <h2>Reports</h2>
     <p>Short write-ups of every event we have run: what happened, who led it and what we learned.</p>
    </div>
@@ -390,11 +449,12 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
  </div>
 </section>
 
-<section id="contact" class="band">
+<section id="contact" data-t="Contact" class="band">
  <div class="wrap">
   <div class="head">
    <div>
-    <h2>Contact</h2>
+    <span class="kicker">Contact us</span>
+    <h2>Get in touch</h2>
     <p>Want to join, propose a talk or collaborate on an event? Reach the club directly.</p>
    </div>
   </div>
@@ -645,6 +705,10 @@ $('#evGrid').addEventListener('click', ev => {
 $('#dlgX').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
 dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
 
+/* home: coming up */
+$('#upList').innerHTML = openEv.length ? openEv.slice(0,3).map(e => `<div class="uprow"><div class="d">${e.s.getDate()}<small>${e.s.toLocaleDateString('en-IN',{month:'short', year:'numeric'})}</small></div><div><b>${esc(e.title)}</b><p>${esc(e.type)} · ${fmtT(e.s)} · ${esc(e.venue)}</p></div><button class="btn" data-more="${e.id}">Details</button></div>`).join('') : '<div class="empty">No upcoming events right now. Follow us on Instagram for announcements.</div>';
+$('#upList').addEventListener('click', ev => { const b = ev.target.closest('[data-more]'); if (b) openDlg(events.find(x => x.id === b.dataset.more)); });
+
 /* next event countdown */
 const nxt = openEv.find(e => e.s > now);
 if (nxt) {
@@ -715,8 +779,18 @@ const nav = $('#nav'), menu = $('#menu');
 menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 nav.addEventListener('click', ev => { if (ev.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
 const links = [...nav.querySelectorAll('a')];
-const secObs = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }); }, {rootMargin: '-45% 0px -50% 0px'});
-document.querySelectorAll('main > section').forEach(s => secObs.observe(s));
+const pages = [...document.querySelectorAll('main > section')];
+const route = () => {
+ const h = location.hash.slice(1);
+ if (h === 'upcoming') { pages.forEach(x => x.hidden = x.id !== 'home'); links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#home')); return; }
+ const p = pages.find(x => x.id === h) || pages[0];
+ pages.forEach(x => x.hidden = x !== p);
+ links.forEach(a => { const on = a.getAttribute('href') === '#' + p.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'); });
+ document.title = (p.id === 'home' ? '' : p.dataset.t + ' · ') + 'RSET Mathematics Club';
+ if (dlg.open) dlg.close();
+ window.scrollTo(0, 0);
+};
+addEventListener('hashchange', route); route();
 $('#yr').textContent = now.getFullYear();
 
 /* ---------- epicycles ---------- */
