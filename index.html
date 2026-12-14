@@ -256,13 +256,36 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .map .pinbox .btn{min-height:44px;width:max-content;font-size:15px}
 
 /* gallery */
-.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.gal figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.gal figure svg{display:block;width:100%;aspect-ratio:5/3;height:auto}
-.gal figcaption{padding:14px 18px;font-size:15px}
-.gal figcaption span{display:block;color:var(--mute);font-size:13px}
-.galnav{display:flex;gap:10px}
-.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px}
+.mq{overflow:hidden;padding-block:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-t{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.mq.rev .mq-t{animation-direction:reverse;animation-duration:48s}
+.mq:hover .mq-t,.mq:focus-within .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
+.mq button{flex:none;position:relative;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#1a0f30;cursor:zoom-in;transition:transform .3s}
+.mq button:hover{transform:scale(1.03)}
+.mq.big button{width:clamp(240px,26vw,340px);aspect-ratio:4/3}
+.mq.small{margin-top:6px}
+.mq.small .mq-t{gap:14px}
+.mq.small button{width:clamp(140px,14vw,190px);aspect-ratio:4/3;border-radius:14px}
+.mq button svg,.mq button img{display:block;width:100%;height:100%;object-fit:cover}
+.mq button span{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;text-align:left;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(10,5,20,.85));opacity:0;transition:opacity .25s}
+.mq.big button:hover span,.mq.big button:focus-visible span{opacity:1}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-t{animation:none}.mq button,.mq button span{transition:none}}
+.pev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.pe{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.pe:hover{transform:translateY(-4px);border-color:rgba(224,176,74,.5)}
+.pe .ph{position:relative;aspect-ratio:16/10;background:#1a0f30}
+.pe .ph svg,.pe .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.pe .n{position:absolute;top:12px;right:12px;padding:3px 11px;border-radius:999px;background:rgba(22,12,42,.85);color:var(--mute);font-size:13px;font-weight:600}
+.pe .bd{padding:20px 22px 24px;display:grid;gap:10px;align-content:start}
+.pe .cat{justify-self:start;padding:4px 11px;border-radius:999px;border:1px solid rgba(224,176,74,.45);color:var(--sun);font-size:13px;font-weight:600}
+.pe h3{font-size:24px}
+.pe p{color:var(--mute);font-size:15px}
+.pe .ph svg,.pe .ph img{position:absolute;inset:0}
+.pe.flag{grid-column:1/-1}
+.pe.flag h3{font-size:clamp(28px,3.4vw,40px)}
+@media(min-width:1000px){.pev{grid-template-columns:repeat(3,minmax(0,1fr))}.pe.flag{grid-column:span 2;grid-row:span 2}.pe.flag .ph{flex:1;width:100%;aspect-ratio:auto;min-height:300px}.pe.flag .bd{padding:28px 30px 32px}}
+@media(prefers-reduced-motion:reduce){.pe{transition:none}}
 
 /* reports */
 .reports{display:grid;gap:12px}
@@ -475,11 +498,21 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    <div>
     <span class="kicker">Gallery</span>
     <h2>Moments and memories</h2>
-    <p>Moments from past events. Each tile will hold a photo; for now each shows the maths behind the event.</p>
+    <p>Quiz finals, puzzle hunts, games and sessions: a look at the moments that make the RSET Mathematics Club. Hover to pause, click a picture to open it.</p>
    </div>
-   <div class="galnav"><button id="gPrev" aria-label="Previous">‹</button><button id="gNext" aria-label="Next">›</button></div>
   </div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Gallery"></div>
+ </div>
+ <div class="mq big" id="mq1" aria-label="Gallery highlights"></div>
+ <div class="mq small rev" id="mq2" aria-label="More moments"></div>
+ <div class="wrap">
+  <p class="sample" style="text-align:center">Photos are being added. Until then each tile shows the maths behind our events.</p>
+  <div class="head" style="margin-top:72px">
+   <div>
+    <span class="kicker">What we run</span>
+    <h2 style="font-size:clamp(32px,4.4vw,52px)">Gallery of our events</h2>
+   </div>
+  </div>
+  <div class="pev" id="pev"></div>
  </div>
 </section>
 
@@ -817,11 +850,26 @@ $('#teamGrid').addEventListener('click', ev => { if (ev.target.closest('a')) ret
 $('#teamGrid').addEventListener('keydown', ev => { const c = ev.target.closest('.fc'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); c.classList.toggle('flip'); } });
 
 
-const gal = closedEv.concat(openEv).slice(0, 7);
-$('#gal').innerHTML = gal.map(e => `<figure>${poster(e.motif, e.hue)}<figcaption>${esc(e.title)}<span>${e.open ? 'Photos after the event' : fmtD(e.s) + ' · photo placeholder'}</span></figcaption></figure>`).join('');
-const gStep = dir => { const g = $('#gal'), f = g.querySelector('figure'); if (!f) return; g.scrollBy({left: dir * (f.getBoundingClientRect().width + 18), behavior: reduce ? 'auto' : 'smooth'}); };
-$('#gPrev').addEventListener('click', () => gStep(-1)); $('#gNext').addEventListener('click', () => gStep(1));
-$('#gal').addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); gStep(1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); gStep(-1); } });
+// Add real photos here, e.g. {src:'assets/gallery/quiz-final.jpg', cap:'All Kerala Maths Quiz 2025'}
+const photos = [];
+const artSet = [['integral',C.acc,'Integration rounds'],['ulam',C.sun,'Prime patterns'],['sierpinski',C.chalk,'Fractal workshop'],['golden',C.sun,'The golden ratio'],['cardioid',C.acc,'Times-table circles'],['lissajous',C.chalk,'Curves and motion'],['tree',C.mint,'Fibonacci trees']];
+const tiles = photos.length ? photos.map(p => ({html:`<img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy">`, cap:p.cap})) : artSet.map(([m,h,c]) => ({html:poster(m,h), cap:c, m, h}));
+const tileHTML = (list, cls) => { const one = list.map((t,i) => `<button type="button" data-i="${i}" aria-label="Open ${esc(t.cap)}">${t.html}<span>${esc(t.cap)}</span></button>`).join(''); return `<div class="mq-t">${one}${one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div>`; };
+$('#mq1').innerHTML = tileHTML(tiles);
+const tiles2 = photos.length ? tiles.slice().reverse() : artSet.map(([m,h,c],i) => ({html:poster(m, [C.chalk,C.acc,C.sun,C.mint][i%4]), cap:c, m, h:[C.chalk,C.acc,C.sun,C.mint][i%4]})).reverse();
+$('#mq2').innerHTML = tileHTML(tiles2);
+const openTile = t => { $('#dlgIn').innerHTML = `<div class="poster" style="aspect-ratio:4/3">${t.m ? poster(t.m, t.h) : t.html}</div><div class="dlg-body"><h3 id="dlgTitle">${esc(t.cap)}</h3>${photos.length ? '' : '<p class="full">Photo coming soon.</p>'}</div>`; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open',''); };
+['#mq1','#mq2'].forEach((id,k) => $(id).addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (b) openTile((k ? tiles2 : tiles)[+b.dataset.i]); }));
+// Events gallery cards: set photo:'assets/gallery/xyz.jpg' when ready
+const pastEv = [
+ {t:'All Kerala Maths Quiz', cat:'Flagship', d:'Our state-level quiz, bringing teams from colleges across Kerala to RSET for rounds of logic, speed and problem solving.', m:'integral', h:C.acc, photo:'', flag:true},
+ {t:'Maths Quizzes', cat:'Quiz', d:'Test your logic, speed and problem-solving skills.', m:'ulam', h:C.sun, photo:''},
+ {t:'Fun Maths Events & Games', cat:'Games', d:'Experience Mathematics through puzzles, games and hands-on activities.', m:'cardioid', h:C.chalk, photo:''},
+ {t:'Competitions & Challenges', cat:'Competition', d:'Compete, collaborate and push your limits.', m:'sierpinski', h:C.acc, photo:''},
+ {t:'Interactive Sessions', cat:'Sessions', d:'See familiar ideas from new and engaging perspectives.', m:'lissajous', h:C.sun, photo:''},
+ {t:'Presentations & Enrichment', cat:'Enrichment', d:'Learn, share and discover beyond the syllabus.', m:'golden', h:C.mint, photo:''}
+];
+$('#pev').innerHTML = pastEv.map((e,i) => `<article class="pe${e.flag ? ' flag' : ''}"><div class="ph">${e.photo ? `<img src="${esc(e.photo)}" alt="" loading="lazy">` : poster(e.m, e.h)}<span class="n">${String(i+1).padStart(2,'0')}</span></div><div class="bd"><span class="cat">${esc(e.cat)}</span><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></div></article>`).join('');
 
 /* ---------- reports ---------- */
 const reps = {

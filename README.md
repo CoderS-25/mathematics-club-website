@@ -8,6 +8,7 @@ All content lives in `index.html`:
 - **Reports**: the `reps` object (keyed by event id).
 - **Team**: the `faculty`, `leaders`, `heads` and `studentReps` arrays (Executive Committee 2026–27). Photos live in `assets/team/`; they were cropped from the committee poster, so swap in sharper photos with the same file names when you have them.
 - **What we do**: the `dos` array; the flagship All Kerala Maths Quiz block is in the About section HTML.
+- **Gallery**: put photos in `assets/gallery/` and list them in the `photos` array (`{src, cap}`); they replace the maths tiles in the two moving rows. The event cards below use the `pastEv` array; set `photo` on each.
 - **Annual reports**: the `annual` array. Put PDFs in `assets/reports/` and set `file` to the path.
 - **Logo, favicon and QR codes**: in `assets/`.
 - Club email: mathsclub@rajagiritech.edu.in · Instagram: @rset.mathsclub · LinkedIn: rset-mathematics-club
