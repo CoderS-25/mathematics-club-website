@@ -204,6 +204,25 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .mini .av{width:64px;height:64px;font-size:22px;box-shadow:0 0 0 2px rgba(224,176,74,.45)}
 .mini b{font-size:16px;font-weight:600;display:block;line-height:1.25}
 .mini span{color:var(--mute);font-size:13px}
+.fc{perspective:1100px;cursor:pointer;border-radius:24px;display:grid}
+.fc-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.fc-f,.fc-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:100%}
+.fc-f > *{height:100%}
+.fc-b{transform:rotateY(180deg);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px 22px;border-radius:24px;background:linear-gradient(165deg,#3a2366,#1a0f30);border:1px solid rgba(224,176,74,.5)}
+.fc-b b{font-family:var(--serif);font-size:21px;line-height:1.15}
+.fc-b .r{color:var(--sun);font-weight:600;font-size:14px}
+.fc-b hr{width:40px;border:0;border-top:2px solid var(--acc);margin:2px 0}
+.fc-b p{color:var(--mute);font-size:14px;line-height:1.5;max-width:30em}
+.fc-b .c{font-size:13px;color:var(--chalk)}
+.fc-b .mail{font-size:13px;overflow-wrap:anywhere}
+.fc-b .wm{position:absolute;bottom:-6px;right:12px;font-family:var(--serif);font-style:italic;font-size:96px;line-height:1;color:rgba(201,179,245,.08);pointer-events:none}
+.fc.sm .fc-b{padding:12px 14px;gap:4px;border-radius:18px}
+.fc.sm .fc-b b{font-size:16px}
+.fc.sm .fc-b p,.fc.sm .fc-b hr{display:none}
+.fc.sm{border-radius:18px}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+@media(hover:hover){.fc:hover .fc-in{transform:rotateY(180deg)}}
+@media(prefers-reduced-motion:reduce){.fc-in{transition:none}}
 .reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .reps .pc{flex-direction:column;text-align:center;gap:12px}
 .reps .pc .badge{margin-top:2px}
@@ -427,7 +446,7 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    <div>
     <span class="kicker">Team</span>
     <h2>Meet the team</h2>
-    <p>Leading with logic, creating with mathematics, inspiring innovation. Meet the faculty and the Executive Committee for 2026–27.</p>
+    <p>Leading with logic, creating with mathematics, inspiring innovation. Meet the faculty and the Executive Committee for 2026–27. Hover over or tap a card to flip it.</p>
    </div>
   </div>
   <div id="teamGrid"></div>
@@ -762,11 +781,24 @@ if (nxt) {
 /* ---------- team ---------- */
 const ini = n => n.replace(/^(Dr|Ms|Mr|Mrs)\.\s*/,'').split(/\s+/).filter(w => w.length > 1).map(w => w[0]).slice(0,2).join('').toUpperCase();
 const av = m => m.photo ? `<img class="av" src="${esc(m.photo)}" alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc(ini(m.n))}</span>`;
+const roleTxt = {
+ 'Faculty Coordinator':'Guides the club and mentors the student team from the Department of Mathematics.',
+ 'Chairman':'Leads the club, its committee and the event calendar for 2026–27.',
+ 'Vice Chairman':'Works alongside the chairman on planning and keeps every team moving.',
+ 'Event Heads':'Plans and runs the club’s quizzes, competitions and events.',
+ 'Creative & Design Heads':'Designs the posters, visuals and look of every event.',
+ 'Documentation Heads':'Records every event and prepares the club’s reports.',
+ 'Media & Technical Team':'Runs the club’s social media, website and technical setup.'
+};
+const flip = (front, m, role, extra, cls) => `<div class="fc ${cls||''}" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(role)}. Show details"><div class="fc-in"><div class="fc-f">${front}</div><div class="fc-b"><b>${esc(m.n)}</b><span class="r">${esc(role)}</span><hr><p>${esc(roleTxt[role] || `Represents the ${role.split(' ')[0]} year students and brings their ideas to the committee.`)}</p>${extra||''}<span class="wm">${syms[(m.n.length) % syms.length]}</span></div></div></div>`;
+const syms = ['π','∑','∫','φ','∞','Δ','√','θ'];
 $('#teamGrid').innerHTML = `
- <div class="tgroup"><h3>Faculty coordinators</h3><div class="lead2">${faculty.map(m => `<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><span class="badge">${esc(m.r)}</span><div class="meta2"><a href="mailto:${esc(m.mail)}">${esc(m.mail)}</a></div></div></div>`).join('')}</div></div>
- <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="lead2">${leaders.map(m => `<div class="pc big">${av(m)}<div><span class="badge" style="margin:0 0 8px">${esc(m.r)}</span><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div></div></div>`).join('')}</div></div>
- <div class="tgroup"><div class="heads">${heads.map(([g, l]) => `<div class="hgrp"><h4>${esc(g)}</h4><div class="two">${l.map(m => `<div class="mini">${av(m)}<div><b>${esc(m.n)}</b><span>${esc(m.c)}</span></div></div>`).join('')}</div></div>`).join('')}</div></div>
- <div class="tgroup"><h3>Student representatives</h3><div class="reps">${studentReps.map(m => `<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div><span class="badge">${esc(m.r)}</span></div></div>`).join('')}</div></div>`;
+ <div class="tgroup"><h3>Faculty coordinators</h3><div class="lead2">${faculty.map(m => flip(`<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><span class="badge">${esc(m.r)}</span><div class="meta2">${esc(m.mail)}</div></div></div>`, m, m.r, `<a class="mail" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`)).join('')}</div></div>
+ <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="lead2">${leaders.map(m => flip(`<div class="pc big">${av(m)}<div><span class="badge" style="margin:0 0 8px">${esc(m.r)}</span><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div></div></div>`, m, m.r, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>
+ <div class="tgroup"><div class="heads">${heads.map(([g, l]) => `<div class="hgrp"><h4>${esc(g)}</h4><div class="two">${l.map(m => flip(`<div class="mini">${av(m)}<div><b>${esc(m.n)}</b><span>${esc(m.c)}</span></div></div>`, m, g, `<span class="c">${esc(m.c)}</span>`, 'sm')).join('')}</div></div>`).join('')}</div></div>
+ <div class="tgroup"><h3>Student representatives</h3><div class="reps">${studentReps.map(m => flip(`<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div><span class="badge">${esc(m.r)}</span></div></div>`, m, m.r, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>`;
+$('#teamGrid').addEventListener('click', ev => { if (ev.target.closest('a')) return; const c = ev.target.closest('.fc'); if (c) c.classList.toggle('flip'); });
+$('#teamGrid').addEventListener('keydown', ev => { const c = ev.target.closest('.fc'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); c.classList.toggle('flip'); } });
 
 
 const gal = closedEv.concat(openEv).slice(0, 7);
