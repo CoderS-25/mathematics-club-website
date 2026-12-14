@@ -13,7 +13,7 @@
 :root{color-scheme:dark;--bg:#160c2a;--bg2:#1c1036;--card:#23153f;--card2:#2b1a4d;--line:rgba(201,179,245,.13);--ink:#f4effc;--mute:#b9abd3;--chalk:#c9b3f5;--acc:#e0b04a;--sun:#f2cf74;--serif:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;
  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(rgba(201,179,245,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,179,245,.04) 1px,transparent 1px);
  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed}
@@ -40,26 +40,23 @@ nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:5px;border:1px soli
 nav a{display:block;padding:9px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
 nav a:hover{background:rgba(201,179,245,.1)}
 nav a.on{background:var(--ink);color:var(--bg)}
-.dd{position:relative}
-.dd > button{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:0;background:none;color:var(--ink);font:500 15px/1.6 var(--sans);cursor:pointer;white-space:nowrap}
-.dd > button:hover,.dd.open > button{background:rgba(201,179,245,.1)}
-.dd > button svg{transition:transform .2s}
-.dd.open > button svg{transform:rotate(180deg)}
-.menu{position:absolute;top:calc(100% + 12px);right:0;min-width:250px;display:none;flex-direction:column;gap:2px;list-style:none;margin:0;padding:8px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 20px 50px -12px rgba(0,0,0,.6)}
-.dd.open .menu{display:flex}
-.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px}
-.menu a i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(224,176,74,.15);color:var(--sun);font-family:var(--serif);font-style:normal;font-size:16px}
-.menu a.on{background:none;color:var(--ink)}
-#menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sub{border-top:1px solid var(--line);background:rgba(12,6,24,.55)}
+.subin{display:flex;align-items:center;gap:6px;min-height:46px;overflow-x:auto;scrollbar-width:none}
+.subin::-webkit-scrollbar{display:none}
+.sublbl{flex:none;font-size:13px;font-weight:600;color:var(--sun);margin-right:8px}
+.subin a{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.subin a:hover{color:var(--ink);background:rgba(201,179,245,.1)}
+.subin a i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(224,176,74,.15);color:var(--sun);font-family:var(--serif);font-style:normal;font-size:14px}
+@media(min-width:1081px){.subin{justify-content:flex-end}}
+@media(max-width:600px){.brand small{display:none}.subin{min-height:42px}}
 @media(max-width:1080px){
- .dd > button{width:100%;padding:12px 16px;color:var(--mute)}
- .dd > button svg{display:none}
- .menu{position:static;display:flex;min-width:0;padding:0 0 0 10px;border:0;background:none;box-shadow:none}
- #menu{display:grid;place-items:center}
- nav{position:absolute;left:0;right:0;top:100%;display:none;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px max(16px,4vw) 18px}
- nav.open{display:block}
- nav ul{flex-direction:column;border-radius:18px}
- nav a{padding:12px 16px}
+ .bar{flex-wrap:wrap;align-content:flex-start;gap:8px;padding-block:8px;min-height:0}
+ .brand img{width:40px;height:40px}
+ .brand b{font-size:18px}
+ nav{flex-basis:100%;overflow-x:auto;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav ul{width:max-content}
+ nav a{padding:8px 14px}
 }
 
 /* hero */
@@ -77,7 +74,7 @@ nav a.on{background:var(--ink);color:var(--bg)}
 .clock b{display:block;font-family:var(--serif);font-size:28px;line-height:1;color:var(--sun)}
 .clock span{font-size:13px;color:var(--mute)}
 .hero .next{margin-inline:auto;text-align:left}
-.hero{position:relative;min-height:calc(100svh - 72px);display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(58,35,102,.75),rgba(22,12,42,0) 70%)}
+.hero{position:relative;min-height:calc(100svh - 120px);display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(58,35,102,.75),rgba(22,12,42,0) 70%)}
 #epi{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.6}
 .hero-in{position:relative;padding-block:72px 150px;display:flex;flex-direction:column;align-items:center}
 .hero h1{font-size:clamp(46px,8.4vw,116px);letter-spacing:-.01em;margin:22px 0 20px;line-height:1}
@@ -113,7 +110,7 @@ nav a.on{background:var(--ink);color:var(--bg)}
 .tile i{position:absolute;right:16px;top:6px;font-family:var(--serif);font-size:64px;color:rgba(224,176,74,.22)}
 .tile span{display:inline-block;margin-top:14px;color:var(--sun);font-weight:600;font-size:15px}
 /* page headers */
-main > section:not(#home){min-height:calc(100svh - 72px)}
+main > section:not(#home){min-height:calc(100svh - 120px)}
 main > section:not(#home) .head{flex-direction:column;align-items:center;text-align:center;margin-bottom:48px}
 main > section:not(#home) .head > div{display:flex;flex-direction:column;align-items:center}
 main > section:not(#home) .head h2{font-size:clamp(40px,6.4vw,80px);margin-top:16px}
@@ -334,7 +331,6 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    <img src="assets/logo.webp" width="52" height="52" alt="" style="border-radius:50%;display:block">
    <span><b>Mathematics Club</b><small>RSET, Kochi</small></span>
   </a>
-  <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav id="nav" aria-label="Main">
    <ul>
     <li><a href="#home">Home</a></li>
@@ -343,18 +339,17 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
     <li><a href="#team">Team</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#reports">Reports</a></li>
-    <li class="dd" id="gi"><button type="button" id="giBtn" aria-expanded="false" aria-controls="giMenu">Get involved <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-     <ul class="menu" id="giMenu">
-      <li><a href="#events" data-tab="open"><i>∑</i>Register for an event</a></li>
-      <li><a href="#about" data-scroll="potwBox"><i>?</i>Problem of the week</a></li>
-      <li><a href="#contact" data-msg="I would like to propose a talk for the Mathematics Club. Topic: "><i>π</i>Propose a talk</a></li>
-      <li><a href="#contact" data-msg="I would like to join the RSET Mathematics Club. My name, branch and semester: "><i>∞</i>Join the club</a></li>
-     </ul>
-    </li>
     <li><a href="#contact">Contact</a></li>
    </ul>
   </nav>
  </div>
+ <div class="sub"><div class="wrap subin">
+  <span class="sublbl">Get involved</span>
+  <a href="#events" data-tab="open"><i>∑</i>Register for an event</a>
+  <a href="#about" data-scroll="potwBox"><i>?</i>Problem of the week</a>
+  <a href="#contact" data-msg="I would like to propose a talk for the Mathematics Club. Topic: "><i>π</i>Propose a talk</a>
+  <a href="#contact" data-msg="I would like to join the RSET Mathematics Club. My name, branch and semester: "><i>∞</i>Join the club</a>
+ </div></div>
 </header>
 
 <main>
@@ -861,13 +856,7 @@ $('#cForm').addEventListener('submit', async ev => {
 });
 
 /* ---------- nav ---------- */
-const nav = $('#nav'), menu = $('#menu');
-menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
-nav.addEventListener('click', ev => { if (ev.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); gi.classList.remove('open'); giBtn.setAttribute('aria-expanded','false'); } });
-const gi = $('#gi'), giBtn = $('#giBtn');
-giBtn.addEventListener('click', () => { const o = gi.classList.toggle('open'); giBtn.setAttribute('aria-expanded', o); });
-document.addEventListener('click', ev => { if (!gi.contains(ev.target)) { gi.classList.remove('open'); giBtn.setAttribute('aria-expanded','false'); } });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && gi.classList.contains('open')) { gi.classList.remove('open'); giBtn.setAttribute('aria-expanded','false'); giBtn.focus(); } });
+const nav = $('#nav');
 document.addEventListener('click', ev => {
  const a = ev.target.closest('a[data-tab],a[data-scroll],a[data-msg]'); if (!a) return;
  setTimeout(() => {
@@ -889,6 +878,8 @@ const route = () => {
  window.scrollTo(0, 0);
 };
 addEventListener('hashchange', route); route();
+const onLink = () => { const a = nav.querySelector('a.on'); if (a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth/2 + a.offsetWidth/2; };
+addEventListener('hashchange', onLink); onLink();
 $('#yr').textContent = now.getFullYear();
 
 /* ---------- epicycles ---------- */
