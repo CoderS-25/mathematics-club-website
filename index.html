@@ -271,6 +271,7 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .mq button span{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;text-align:left;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(10,5,20,.85));opacity:0;transition:opacity .25s}
 .mq.big button:hover span,.mq.big button:focus-visible span{opacity:1}
 @media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-t{animation:none}.mq button,.mq button span{transition:none}}
+.lb{display:block;width:100%;max-height:72vh;object-fit:contain;background:#0a0514}
 .pev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .pe{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
 .pe:hover{transform:translateY(-4px);border-color:rgba(224,176,74,.5)}
@@ -333,7 +334,7 @@ footer p{color:var(--mute);font-size:15px}
 @media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* dialog */
-dialog{max-width:min(720px,calc(100% - 24px));width:100%;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--bg2);color:var(--ink)}
+dialog{max-width:min(960px,calc(100% - 24px));width:100%;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--bg2);color:var(--ink)}
 dialog::backdrop{background:rgba(8,3,16,.72)}
 .dlg-body{padding:24px;display:grid;gap:16px;max-height:70vh;overflow:auto}
 .dlg-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,12,42,.85);color:var(--ink);font-size:22px;cursor:pointer}
@@ -498,14 +499,13 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    <div>
     <span class="kicker">Gallery</span>
     <h2>Moments and memories</h2>
-    <p>Quiz finals, puzzle hunts, games and sessions: a look at the moments that make the RSET Mathematics Club. Hover to pause, click a picture to open it.</p>
+    <p>Quizzes, competitions, games and sessions: a look at the moments that make the RSET Mathematics Club. Hover to pause, click a photo to open it.</p>
    </div>
   </div>
  </div>
  <div class="mq big" id="mq1" aria-label="Gallery highlights"></div>
  <div class="mq small rev" id="mq2" aria-label="More moments"></div>
  <div class="wrap">
-  <p class="sample" style="text-align:center">Photos are being added. Until then each tile shows the maths behind our events.</p>
   <div class="head" style="margin-top:72px">
    <div>
     <span class="kicker">What we run</span>
@@ -851,14 +851,24 @@ $('#teamGrid').addEventListener('keydown', ev => { const c = ev.target.closest('
 
 
 // Add real photos here, e.g. {src:'assets/gallery/quiz-final.jpg', cap:'All Kerala Maths Quiz 2025'}
-const photos = [];
+const photos = [
+ {src:'assets/gallery/prize-1.webp', cap:'Prize presentation · December 2026'},
+ {src:'assets/gallery/jul-1.webp', cap:'Club session · July 2026'},
+ {src:'assets/gallery/dec-2.webp', cap:'Club event · December 2026'},
+ {src:'assets/gallery/session-1.webp', cap:'Club session'},
+ {src:'assets/gallery/jul-2.webp', cap:'Club session · July 2026'},
+ {src:'assets/gallery/prize-2.webp', cap:'Prize presentation · December 2026'},
+ {src:'assets/gallery/jul-3.webp', cap:'Club session · July 2026'},
+ {src:'assets/gallery/dec-1.webp', cap:'Club event · December 2026'},
+ {src:'assets/gallery/jul-4.webp', cap:'Club session · July 2026'}
+];
 const artSet = [['integral',C.acc,'Integration rounds'],['ulam',C.sun,'Prime patterns'],['sierpinski',C.chalk,'Fractal workshop'],['golden',C.sun,'The golden ratio'],['cardioid',C.acc,'Times-table circles'],['lissajous',C.chalk,'Curves and motion'],['tree',C.mint,'Fibonacci trees']];
 const tiles = photos.length ? photos.map(p => ({html:`<img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy">`, cap:p.cap})) : artSet.map(([m,h,c]) => ({html:poster(m,h), cap:c, m, h}));
 const tileHTML = (list, cls) => { const one = list.map((t,i) => `<button type="button" data-i="${i}" aria-label="Open ${esc(t.cap)}">${t.html}<span>${esc(t.cap)}</span></button>`).join(''); return `<div class="mq-t">${one}${one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div>`; };
 $('#mq1').innerHTML = tileHTML(tiles);
 const tiles2 = photos.length ? tiles.slice().reverse() : artSet.map(([m,h,c],i) => ({html:poster(m, [C.chalk,C.acc,C.sun,C.mint][i%4]), cap:c, m, h:[C.chalk,C.acc,C.sun,C.mint][i%4]})).reverse();
 $('#mq2').innerHTML = tileHTML(tiles2);
-const openTile = t => { $('#dlgIn').innerHTML = `<div class="poster" style="aspect-ratio:4/3">${t.m ? poster(t.m, t.h) : t.html}</div><div class="dlg-body"><h3 id="dlgTitle">${esc(t.cap)}</h3>${photos.length ? '' : '<p class="full">Photo coming soon.</p>'}</div>`; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open',''); };
+const openTile = t => { $('#dlgIn').innerHTML = `${t.m ? `<div class="poster" style="aspect-ratio:4/3">${poster(t.m, t.h)}</div>` : t.html.replace('<img ','<img class="lb" ')}<div class="dlg-body"><h3 id="dlgTitle">${esc(t.cap)}</h3>${photos.length ? '' : '<p class="full">Photo coming soon.</p>'}</div>`; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open',''); };
 ['#mq1','#mq2'].forEach((id,k) => $(id).addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (b) openTile((k ? tiles2 : tiles)[+b.dataset.i]); }));
 // Events gallery cards: set photo:'assets/gallery/xyz.jpg' when ready
 const pastEv = [
