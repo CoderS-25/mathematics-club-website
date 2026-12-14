@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSET Mathematics Club</title>
-<meta name="claude:search" content="The RSET Mathematics Club website with home, about, events, team, gallery, reports and contact sections. Visitors browse open and closed events, read details, see the faculty and student leads on flip cards, read annual reports, find the campus map and try a problem of the week. Each menu item opens its own page. Deep purple graph-paper look with gold accents, the club crest, a live epicycle drawing and generative math posters. Similar to a student club or event registration site.">
+<meta name="claude:search" content="The RSET Mathematics Club website with home, about, events, team, gallery, reports and contact sections. Visitors browse open and closed events, read details, see the faculty and student leads on flip cards, read annual reports, find the campus map and try a problem of the week. Each menu item opens its own page. Includes the 2026–27 executive committee. Deep purple graph-paper look with gold accents, the club crest, a live epicycle drawing and generative math posters. Similar to a student club or event registration site.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +113,7 @@ main > section:not(#home) .head p{margin-inline:auto}
 .alt{background:rgba(12,6,24,.55);border-block:1px solid var(--line)}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pill{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .pill svg{width:56px;height:56px;margin-bottom:12px}
@@ -135,6 +135,24 @@ main > section:not(#home) .head p{margin-inline:auto}
 .crest h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
 .crest p{color:var(--mute);max-width:40em}
 @media(max-width:640px){.crest{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.crest .ctas{justify-content:center!important}}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:56px}
+.intro p{font-size:18px;color:var(--mute)}
+.intro blockquote{margin:0;padding:24px 28px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 20px 20px 0;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.3}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
+.flag{display:flex;gap:24px;align-items:center;padding:26px 28px;border-radius:24px;background:linear-gradient(150deg,#3a2366,#23153f);border:1px solid rgba(224,176,74,.45);margin-bottom:16px}
+.flag i{flex:none;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:var(--acc);color:#1e1030;font-family:var(--serif);font-style:normal;font-size:52px}
+.flag b{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,32px);margin-top:8px}
+.flag p{color:var(--mute)}
+.flag .badge{margin-top:0}
+.dos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:56px}
+.dos div{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.dos b{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:21px;margin-bottom:8px}
+.dos b i{font-style:italic;color:var(--sun);font-size:26px;width:28px;text-align:center}
+.dos p{color:var(--mute);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.why div{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:rgba(224,176,74,.1);border:1px solid rgba(224,176,74,.3);font-weight:600}
+.why i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#1e1030;font-family:var(--serif);font-style:normal;font-size:20px}
 /* events */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tab{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
@@ -165,33 +183,31 @@ main > section:not(#home) .head p{margin-inline:auto}
 
 /* team */
 .tgroup{margin-top:10px}
-.tgroup+.tgroup{margin-top:48px}
-.tgroup h3{font-size:24px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.tgroup h3::after{content:"";flex:1;height:1px;background:var(--line)}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
-.tgroup:first-child .team{max-width:780px}
-.tm{perspective:1200px;border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;border-radius:24px}
-.tm-in{position:relative;display:grid;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
-.tm-f,.tm-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.tm-b{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px 24px;background:linear-gradient(165deg,#2b1a4d,#1a0f30);position:relative}
-.tm.flip .tm-in{transform:rotateY(180deg)}
-@media(hover:hover){.tm:hover .tm-in{transform:rotateY(180deg)}}
-.tm .ph{aspect-ratio:4/4.4;background:#1a0f30;position:relative}
-.tm .ph img,.tm .ph svg{display:block;width:100%;height:100%;object-fit:cover}
-.tm .cap{padding:18px 20px 22px}
-.tm .cap b{display:block;font-family:var(--serif);font-size:22px;line-height:1.15}
-.tm .cap b.tbd{color:var(--mute);font-style:italic;font-weight:500}
+.tgroup+.tgroup{margin-top:52px}
+.tgroup > h3{font-size:24px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.tgroup > h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.pc{display:flex;align-items:center;gap:22px;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.pc.big{background:linear-gradient(150deg,#3a2366,#23153f);border-color:rgba(224,176,74,.45);padding:28px}
+.av{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;background:#2b1a4d;box-shadow:0 0 0 3px rgba(224,176,74,.55);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:32px;color:var(--ink)}
+.pc.big .av{width:132px;height:132px}
+.pc b{display:block;font-family:var(--serif);font-size:22px;line-height:1.15}
+.pc.big b{font-size:28px}
+.pc .meta2{color:var(--mute);font-size:14px;margin-top:4px}
+.pc .meta2 a{color:var(--chalk)}
 .badge{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;background:rgba(224,176,74,.14);color:var(--sun);font-size:14px;font-weight:600}
-.tm-b b{font-family:var(--serif);font-size:24px;line-height:1.15}
-.tm-b .r{color:var(--sun);font-weight:600;font-size:15px}
-.tm-b hr{width:44px;border:0;border-top:2px solid var(--acc);margin:2px 0}
-.tm-b p{color:var(--mute);font-size:15px;line-height:1.6}
-.tm-b .li{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(201,179,245,.12);color:var(--ink)}
-.tm-b .li svg{width:20px;height:20px}
-.tm-b .wm{position:absolute;bottom:6px;right:14px;font-family:var(--serif);font-style:italic;font-size:110px;line-height:1;color:rgba(201,179,245,.07);pointer-events:none}
-.flipnote{font-size:14px;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.tm-in{transition:none}}
-.annual{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:40px}
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+.hgrp{padding:22px;border-radius:24px;border:1px solid var(--line);background:rgba(35,21,63,.5)}
+.hgrp h4{margin:0 0 16px;font-family:var(--serif);font-size:21px;color:var(--sun)}
+.hgrp .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.mini{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--card)}
+.mini .av{width:64px;height:64px;font-size:22px;box-shadow:0 0 0 2px rgba(224,176,74,.45)}
+.mini b{font-size:16px;font-weight:600;display:block;line-height:1.25}
+.mini span{color:var(--mute);font-size:13px}
+.reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.reps .pc{flex-direction:column;text-align:center;gap:12px}
+.reps .pc .badge{margin-top:2px}
+:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:40px}
 .annual table{width:100%;border-collapse:collapse}
 .annual th{text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:16px 22px;border-bottom:1px solid var(--line)}
 .annual td{padding:16px 22px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -239,6 +255,10 @@ main > section:not(#home) .head p{margin-inline:auto}
 .cbox input,.cbox textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:#160c2a;color:var(--ink);padding:12px 14px;font-size:16px}
 .cbox textarea{min-height:110px;resize:vertical}
 .out{color:#7be0c3;font-size:15px;min-height:1.4em}
+.keyc{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.keyc small{color:var(--mute);font-size:13px}
+.keyc div{color:var(--mute)}
+.keyc b{color:var(--ink)}
 .qrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
 .qrs a{display:grid;gap:8px;justify-items:center;text-decoration:none;color:var(--mute);font-size:14px}
 .qrs img{width:100%;max-width:130px;height:auto;padding:8px;background:#fff;border-radius:14px}
@@ -302,9 +322,9 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
  <div class="hero">
   <canvas id="epi" aria-hidden="true"></canvas>
   <div class="hero-in wrap">
-   <span class="kicker">Rajagiri School of Engineering &amp; Technology</span>
-   <h1><span>Think.</span> <span>Prove.</span> <span>Discover.</span></h1>
-   <p class="lede">We are the <b>RSET Mathematics Club</b>. Contests, puzzle nights, talks and workshops for everyone who likes to ask “why does that work?”.</p>
+   <span class="kicker">Department of Mathematics · RSET</span>
+   <h1><span>Think.</span> <span>Solve.</span> <span>Discover.</span></h1>
+   <p class="lede"><b>More than just maths.</b> We are the RSET Mathematics Club: quizzes, competitions, games and sessions that take mathematics beyond the classroom.</p>
    <div class="ctas">
     <a class="btn pri" href="#about">Explore</a>
     <a class="btn" href="#events">Open events <span class="count" id="heroCount">0</span></a>
@@ -338,27 +358,27 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    <div>
     <span class="kicker">About us</span>
     <h2>Mathematics at RSET</h2>
-    <p>We are a student-run community that makes mathematics social. Beginners and olympiad veterans sit at the same table, and every event is open to all departments.</p>
+    <p>At the Mathematics Club, RSET, curiosity meets creativity and problem-solving goes beyond the classroom.</p>
    </div>
   </div>
-  <div class="about">
-   <div class="pillars">
-    <div class="pill">
-     <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 46h40" stroke="#c9b3f5" stroke-width="2"/><rect x="12" y="28" width="9" height="18" rx="2" fill="#c9b3f5" opacity=".5"/><rect x="24" y="16" width="9" height="30" rx="2" fill="#e0b04a"/><rect x="36" y="22" width="9" height="24" rx="2" fill="#c9b3f5" opacity=".75"/></svg>
-     <h3>Compete</h3>
-     <p>Integration bees, speed rounds and team relays, with practice sessions before every contest.</p>
-    </div>
-    <div class="pill">
-     <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="18" fill="none" stroke="#c9b3f5" stroke-width="2"/><path d="M28 10v36M10 28h36" stroke="#c9b3f5" stroke-opacity=".35"/><path d="M10 28c6-14 12-14 18 0s12 14 18 0" fill="none" stroke="#e0b04a" stroke-width="2.5"/></svg>
-     <h3>Explore</h3>
-     <p>Talks on chaos, cryptography, game theory and the maths hiding inside the tech you use.</p>
-    </div>
-    <div class="pill">
-     <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 8 48 44H8Z" fill="none" stroke="#c9b3f5" stroke-width="2"/><path d="M28 26 38 44H18Z" fill="#f2cf74"/><path d="M18 26h20" stroke="#e0b04a" stroke-width="2"/></svg>
-     <h3>Teach</h3>
-     <p>Peer tutoring before exams and outreach sessions where seniors teach the tricks they wish they had known.</p>
-    </div>
-   </div>
+  <div class="intro">
+   <p>Through quizzes, competitions, presentations, enrichment programmes and exciting challenges, we give students the chance to explore Mathematics in new and engaging ways. Beyond solving problems, the club stands for collaboration and the confidence to approach a challenge from different perspectives. Whether you love Mathematics, enjoy a good puzzle or simply want to try something new, there’s a place for you here.</p>
+   <blockquote>Come explore, challenge yourself, connect and discover the joy of Mathematics!</blockquote>
+  </div>
+  <h3 class="sub">What we do</h3>
+  <div class="flag">
+   <i>∑</i>
+   <div><span class="badge">Flagship</span><b>All Kerala Maths Quiz</b><p>Our state-level quiz, open to teams from colleges across Kerala.</p></div>
+  </div>
+  <div class="dos" id="dos"></div>
+  <h3 class="sub">Why join us?</h3>
+  <div class="why">
+   <div><i>∂</i>Challenge your mind</div>
+   <div><i>∪</i>Connect with like-minded peers</div>
+   <div><i>↑</i>Build confidence</div>
+   <div><i>∞</i>Discover Mathematics beyond the classroom</div>
+  </div>
+  <div class="about" style="margin-top:40px">
    <div class="potw">
     <span class="tag">Problem of the week</span>
     <p class="q">What is the last digit of 7<sup>2026</sup>?</p>
@@ -407,7 +427,7 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
    <div>
     <span class="kicker">Team</span>
     <h2>Meet the team</h2>
-    <p>The faculty who guide the club and the student leads who run it. Hover or tap a card to read more.</p>
+    <p>Leading with logic, creating with mathematics, inspiring innovation. Meet the faculty and the Executive Committee for 2026–27.</p>
    </div>
   </div>
   <div id="teamGrid"></div>
@@ -464,6 +484,13 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
     <div class="cline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small>Email</small><a href="mailto:mathsclub@rajagiritech.edu.in">mathsclub@rajagiritech.edu.in</a></div></div>
     <div class="cline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/rset.mathsclub/">@rset.mathsclub</a></div></div>
     <div class="cline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><div><small>LinkedIn</small><a href="https://www.linkedin.com/company/rset-mathematics-club/">RSET Mathematics Club</a></div></div>
+    <div class="keyc">
+     <small>Club contacts</small>
+     <div><b>Dr. P R Neethu</b> · Faculty Coordinator<br><a href="mailto:neethupr@rajagiritech.edu.in">neethupr@rajagiritech.edu.in</a> · +91 94008 59608</div>
+     <div><b>Ms. Nella Jeena Jacob</b> · Faculty Coordinator<br><a href="mailto:nellaj@rajagiritech.edu.in">nellaj@rajagiritech.edu.in</a> · +91 97448 44739</div>
+     <div><b>Sourav V P</b> · Chairman<br><a href="mailto:u2301204@rajagiri.edu.in">u2301204@rajagiri.edu.in</a> · +91 97780 82011</div>
+     <div><b>Naveena Joy</b> · Vice Chairman<br><a href="mailto:u2309050@rajagiri.edu.in">u2309050@rajagiri.edu.in</a> · +91 73066 80070</div>
+    </div>
     <div class="qrs">
      <a href="mailto:mathsclub@rajagiritech.edu.in"><img src="assets/qr-email.png" alt="QR code for the club email" width="120" height="120"><span>Email</span></a>
      <a href="https://www.instagram.com/rset.mathsclub/"><img src="assets/qr-instagram.png" alt="QR code for the club Instagram" width="120" height="120"><span>Instagram</span></a>
@@ -497,7 +524,7 @@ dialog ul{margin:0;padding-left:20px;color:var(--mute)}
      <img src="assets/logo.webp" width="52" height="52" alt="" style="border-radius:50%;display:block">
      <span><b>Mathematics Club</b><small>RSET, Kochi</small></span>
     </a>
-    <p>A student community for contests, puzzles, talks and peer learning, open to every department.</p>
+    <p>More than just maths. Quizzes, competitions, games and sessions from the Department of Mathematics, RSET.</p>
     <div class="soc">
      <a href="https://www.instagram.com/rset.mathsclub/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
      <a href="https://www.linkedin.com/company/rset-mathematics-club/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.6v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg></a>
@@ -556,20 +583,25 @@ const events = [
   blurb:'The club’s annual two-day fest: quiz, poster contest, speed maths and a guest lecture.',
   more:['Inter-college participation'], people:[['Arjun Pillai','+91 55555 01004']], reg:''}
 ];
-const team = {
- 'Faculty coordinators': [
-  {n:'', r:'Faculty Coordinator', photo:'', linkedin:'', about:'Guides the club’s plans and mentors the student team from the Department of Mathematics.'},
-  {n:'', r:'Faculty Coordinator', photo:'', linkedin:'', about:'Supports the club’s events, talks and outreach across departments.'}
- ],
- 'Student leads': [
-  {n:'Sourav', r:'Chairperson', photo:'', linkedin:'', about:'Leads the club and its event calendar for 2025–26.'},
-  {n:'', r:'Vice Chairperson', photo:'', linkedin:'', about:'Works with the chairperson on planning and keeps every team moving.'},
-  {n:'', r:'Secretary', photo:'', linkedin:'', about:'Handles communication, minutes and the club’s records.'},
-  {n:'', r:'Treasurer', photo:'', linkedin:'', about:'Manages budgets, sponsorships and prizes.'},
-  {n:'', r:'Technical Lead', photo:'', linkedin:'', about:'Runs the website, registrations and hands-on workshops.'},
-  {n:'', r:'Design Lead', photo:'', linkedin:'', about:'Creates posters and visuals, and runs the club’s social pages.'}
- ]
-};
+const faculty = [
+ {n:'Dr. P R Neethu', r:'Faculty Coordinator', mail:'neethupr@rajagiritech.edu.in'},
+ {n:'Ms. Nella Jeena Jacob', r:'Faculty Coordinator', mail:'nellaj@rajagiritech.edu.in'}
+];
+const leaders = [
+ {n:'Sourav V P', r:'Chairman', c:'EC C · S7', photo:'assets/team/sourav.webp'},
+ {n:'Naveena Joy', r:'Vice Chairman', c:'CU · S7', photo:'assets/team/naveena.webp'}
+];
+const heads = [
+ ['Event Heads', [{n:'Sreya Sunil', c:'CS D · S5', photo:'assets/team/sreya.webp'}, {n:'Tani Elizabeth Jose', c:'IT · S7', photo:'assets/team/tani.webp'}]],
+ ['Creative & Design Heads', [{n:'Aleena M. Siju', c:'CS A · S3', photo:'assets/team/aleena.webp'}, {n:'Yuktha Murali', c:'EC C · S5', photo:'assets/team/yuktha.webp'}]],
+ ['Documentation Heads', [{n:'Meera Rajeev', c:'EC B · S3', photo:'assets/team/meera.webp'}, {n:'Vygha Rajesh', c:'EC C · S3', photo:'assets/team/vygha.webp'}]],
+ ['Media & Technical Team', [{n:'Nithya Sreekumar', c:'EC C · S3', photo:'assets/team/nithya.webp'}, {n:'Krishna Sankar S.', c:'EC B · S5', photo:'assets/team/krishna.webp'}]]
+];
+const studentReps = [
+ {n:'Shine Daniel', r:'4th Year Representative', c:'EC C · S7', photo:'assets/team/shine.webp'},
+ {n:'Arsha Vinod', r:'3rd Year Representative', c:'CU · S5', photo:'assets/team/arsha.webp'},
+ {n:'Pooja Ramesh', r:'2nd Year Representative', c:'CU · S3', photo:'assets/team/pooja.webp'}
+];
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -705,6 +737,16 @@ $('#evGrid').addEventListener('click', ev => {
 $('#dlgX').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
 dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
 
+/* about: what we do */
+const dos = [
+ ['?','Maths Quizzes','Test your logic, speed and problem-solving skills.'],
+ ['π','Fun Maths Events & Games','Experience Mathematics through puzzles, games and hands-on activities.'],
+ ['∫','Competitions & Challenges','Compete, collaborate and push your limits.'],
+ ['φ','Interactive Sessions','See familiar ideas from new and engaging perspectives.'],
+ ['√','Presentations & Enrichment','Learn, share and discover beyond the syllabus.']
+];
+$('#dos').innerHTML = dos.map(([i,t,p]) => `<div><b><i>${i}</i>${esc(t)}</b><p>${esc(p)}</p></div>`).join('');
+
 /* home: coming up */
 $('#upList').innerHTML = openEv.length ? openEv.slice(0,3).map(e => `<div class="uprow"><div class="d">${e.s.getDate()}<small>${e.s.toLocaleDateString('en-IN',{month:'short', year:'numeric'})}</small></div><div><b>${esc(e.title)}</b><p>${esc(e.type)} · ${fmtT(e.s)} · ${esc(e.venue)}</p></div><button class="btn" data-more="${e.id}">Details</button></div>`).join('') : '<div class="empty">No upcoming events right now. Follow us on Instagram for announcements.</div>';
 $('#upList').addEventListener('click', ev => { const b = ev.target.closest('[data-more]'); if (b) openDlg(events.find(x => x.id === b.dataset.more)); });
@@ -718,24 +760,15 @@ if (nxt) {
 }
 
 /* ---------- team ---------- */
-const syms = ['π','∑','∫','φ','∞','Δ','√','θ'];
-const tones = [['#3a2366','#1a0f30',C.acc],['#2d1a55','#140a26',C.chalk],['#3a2366','#1a0f30',C.sun]];
-const ini = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0,2).join('').toUpperCase();
-const portrait = (m, i) => {
- const [a, b, c] = tones[i % 3], s = syms[i % syms.length], id = 'pt' + i;
- return `<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="440" fill="url(#${id})"/><path d="M0 40H400M0 120H400M0 200H400M0 280H400M0 360H400M80 0V440M160 0V440M240 0V440M320 0V440" stroke="#c9b3f5" stroke-opacity=".08"/><text x="370" y="120" text-anchor="end" font-family="STIX Two Text,serif" font-style="italic" font-size="120" fill="${c}" opacity=".28">${s}</text><circle cx="200" cy="190" r="78" fill="#c9b3f5" opacity=".2"/><path d="M60 440c10-95 70-150 140-150s130 55 140 150Z" fill="#c9b3f5" opacity=".2"/>${m.n ? `<text x="200" y="212" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="700" font-size="64" fill="#f4effc" opacity=".9">${esc(ini(m.n))}</text>` : ''}</svg>`;
-};
-const liIco = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.6v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg>';
-let ti = 0;
-$('#teamGrid').innerHTML = Object.entries(team).map(([g, list]) => `<div class="tgroup"><h3>${esc(g)}</h3><div class="team">${list.map(m => { const i = ti++, name = m.n || 'Name to be added';
- return `<div class="tm" tabindex="0" role="button" aria-label="${esc(name)}, ${esc(m.r)}. Show details"><div class="tm-in">
-  <div class="tm-f"><div class="ph">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : portrait(m, i)}</div><div class="cap"><b class="${m.n ? '' : 'tbd'}">${esc(name)}</b><span class="badge">${esc(m.r)}</span></div></div>
-  <div class="tm-b"><b>${esc(name)}</b><span class="r">${esc(m.r)}</span><hr><p>${esc(m.about)}</p>${m.linkedin ? `<a class="li" href="${esc(m.linkedin)}" aria-label="LinkedIn profile">${liIco}</a>` : ''}<span class="wm">${syms[i % syms.length]}</span></div>
- </div></div>`; }).join('')}</div></div>`).join('');
-$('#teamGrid').addEventListener('click', ev => { if (ev.target.closest('a')) return; const c = ev.target.closest('.tm'); if (c) c.classList.toggle('flip'); });
-$('#teamGrid').addEventListener('keydown', ev => { const c = ev.target.closest('.tm'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); c.classList.toggle('flip'); } });
+const ini = n => n.replace(/^(Dr|Ms|Mr|Mrs)\.\s*/,'').split(/\s+/).filter(w => w.length > 1).map(w => w[0]).slice(0,2).join('').toUpperCase();
+const av = m => m.photo ? `<img class="av" src="${esc(m.photo)}" alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc(ini(m.n))}</span>`;
+$('#teamGrid').innerHTML = `
+ <div class="tgroup"><h3>Faculty coordinators</h3><div class="lead2">${faculty.map(m => `<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><span class="badge">${esc(m.r)}</span><div class="meta2"><a href="mailto:${esc(m.mail)}">${esc(m.mail)}</a></div></div></div>`).join('')}</div></div>
+ <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="lead2">${leaders.map(m => `<div class="pc big">${av(m)}<div><span class="badge" style="margin:0 0 8px">${esc(m.r)}</span><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div></div></div>`).join('')}</div></div>
+ <div class="tgroup"><div class="heads">${heads.map(([g, l]) => `<div class="hgrp"><h4>${esc(g)}</h4><div class="two">${l.map(m => `<div class="mini">${av(m)}<div><b>${esc(m.n)}</b><span>${esc(m.c)}</span></div></div>`).join('')}</div></div>`).join('')}</div></div>
+ <div class="tgroup"><h3>Student representatives</h3><div class="reps">${studentReps.map(m => `<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div><span class="badge">${esc(m.r)}</span></div></div>`).join('')}</div></div>`;
 
-/* ---------- gallery ---------- */
+
 const gal = closedEv.concat(openEv).slice(0, 7);
 $('#gal').innerHTML = gal.map(e => `<figure>${poster(e.motif, e.hue)}<figcaption>${esc(e.title)}<span>${e.open ? 'Photos after the event' : fmtD(e.s) + ' · photo placeholder'}</span></figcaption></figure>`).join('');
 const gStep = dir => { const g = $('#gal'), f = g.querySelector('figure'); if (!f) return; g.scrollBy({left: dir * (f.getBoundingClientRect().width + 18), behavior: reduce ? 'auto' : 'smooth'}); };

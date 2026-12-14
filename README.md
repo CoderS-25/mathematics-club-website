@@ -6,7 +6,8 @@ A single-page static website for the Mathematics Club at Rajagiri School of Engi
 All content lives in `index.html`:
 - **Events**: the `events` array in the script at the bottom. Each event has a title, type, dates (`start`, `end`), times (`t1`, `t2`), venue, description, contacts and a `reg` registration link (e.g. a Google Form). Events move from *Open* to *Closed* automatically after their end time.
 - **Reports**: the `reps` object (keyed by event id).
-- **Team**: the `team` object has two groups (faculty coordinators, student leads). For each person set `n` (name), `r` (role), `about`, `linkedin`, and `photo` (e.g. `assets/team/sourav.jpg`, a portrait photo around 800×880 px). Cards without a photo show a generated placeholder.
+- **Team**: the `faculty`, `leaders`, `heads` and `studentReps` arrays (Executive Committee 2026–27). Photos live in `assets/team/`; they were cropped from the committee poster, so swap in sharper photos with the same file names when you have them.
+- **What we do**: the `dos` array; the flagship All Kerala Maths Quiz block is in the About section HTML.
 - **Annual reports**: the `annual` array. Put PDFs in `assets/reports/` and set `file` to the path.
 - **Logo, favicon and QR codes**: in `assets/`.
 - Club email: mathsclub@rajagiritech.edu.in · Instagram: @rset.mathsclub · LinkedIn: rset-mathematics-club
