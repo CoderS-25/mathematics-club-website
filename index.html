@@ -252,11 +252,13 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 @media(hover:hover){.fc:hover .fc-in{transform:rotateY(180deg)}}
 @media(prefers-reduced-motion:reduce){.fc-in{transition:none}}
-.trow{display:flex;flex-wrap:wrap;gap:52px 56px}
+.trow{display:flex;flex-wrap:wrap;justify-content:center;gap:52px 56px}
+#teamGrid .tgroup > h3{justify-content:center}
+#teamGrid .tgroup > h3::before{content:"";flex:1;height:1px;background:var(--line)}
 .trow > .tgroup{flex:0 1 530px;min-width:0}
 .trow > .tgroup,.trow > .tgroup + .tgroup{margin-top:0}
 .trow + .trow,.trow + .tgroup{margin-top:52px}
-.tgrid{display:flex;flex-wrap:wrap;gap:20px}
+.tgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
 .tgrid .fc{width:min(100%,255px);height:340px}
 
 .tc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:26px 18px;border-radius:24px;background:linear-gradient(160deg,#2f1c55,#1d1236);border:1px solid var(--line);height:100%}
