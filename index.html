@@ -238,10 +238,16 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .fc-b p{color:var(--mute);font-size:14px;line-height:1.5;max-width:30em}
 .fc-b .c{font-size:13px;color:var(--chalk)}
 .fc-b .mail{font-size:13px;overflow-wrap:anywhere}
+.fc-b .li{position:relative;z-index:1;width:40px;height:40px;margin-top:4px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#1e1030}
+.fc-b .li:hover{filter:brightness(1.1)}
+.fc-b .li svg{width:18px;height:18px}
+.fc.sm .fc-b .li{width:34px;height:34px;margin-top:2px}
+.fc.sm .fc-b .li svg{width:15px;height:15px}
 .fc-b .wm{position:absolute;bottom:-6px;right:12px;font-family:var(--serif);font-style:italic;font-size:96px;line-height:1;color:rgba(201,179,245,.08);pointer-events:none}
 .fc.sm .fc-b{padding:12px 14px;gap:4px;border-radius:18px}
 .fc.sm .fc-b b{font-size:16px}
-.fc.sm .fc-b p,.fc.sm .fc-b hr{display:none}
+.fc.sm .fc-b hr,.fc.sm .fc-b .c{display:none}
+.fc.sm .fc-b p{font-size:12.5px;line-height:1.4}
 .fc.sm{border-radius:18px}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 @media(hover:hover){.fc:hover .fc-in{transform:rotateY(180deg)}}
@@ -657,23 +663,23 @@ const events = [
   team:'2–3 members', who:'S2 and S8 students', more:[], people:[], reg:''}
 ];
 const faculty = [
- {n:'Dr. P R Neethu', r:'Faculty Coordinator', mail:'neethupr@rajagiritech.edu.in'},
- {n:'Ms. Nella Jeena Jacob', r:'Faculty Coordinator', mail:'nellaj@rajagiritech.edu.in'}
+ {n:'Dr. P R Neethu', bio:"Guides the club with care and rigour, and is always ready to turn a student's idea into an event.", r:'Faculty Coordinator', mail:'neethupr@rajagiritech.edu.in'},
+ {n:'Ms. Nella Jeena Jacob', bio:'Mentors the team behind every event and keeps the club connected to the Department of Mathematics.', r:'Faculty Coordinator', mail:'nellaj@rajagiritech.edu.in'}
 ];
 const leaders = [
- {n:'Sourav V P', r:'Chairman', c:'EC C · S7', photo:'assets/team/sourav.webp'},
- {n:'Naveena Joy', r:'Vice Chairman', c:'CU · S7', photo:'assets/team/naveena.webp'}
+ {n:'Sourav V P', bio:"Leads the 2026–27 committee and believes every student can enjoy maths when it's done together.", li:'https://www.linkedin.com/in/souravvp/', r:'Chairman', c:'EC C · S7', photo:'assets/team/sourav.webp'},
+ {n:'Naveena Joy', bio:'Works hand in hand with the chairman to plan events and keep every team moving in step.', r:'Vice Chairman', c:'CU · S7', photo:'assets/team/naveena.webp'}
 ];
 const heads = [
- ['Event Heads', [{n:'Sreya Sunil', c:'CS D · S5', photo:'assets/team/sreya.webp'}, {n:'Tani Elizabeth Jose', c:'IT · S7', photo:'assets/team/tani.webp'}]],
- ['Creative & Design Heads', [{n:'Aleena M. Siju', c:'CS A · S3', photo:'assets/team/aleena.webp'}, {n:'Yuktha Murali', c:'EC C · S5', photo:'assets/team/yuktha.webp'}]],
- ['Documentation Heads', [{n:'Meera Rajeev', c:'EC B · S3', photo:'assets/team/meera.webp'}, {n:'Vygha Rajesh', c:'EC C · S3', photo:'assets/team/vygha.webp'}]],
- ['Media & Technical Team', [{n:'Nithya Sreekumar', c:'EC C · S3', photo:'assets/team/nithya.webp'}, {n:'Krishna Sankar S.', c:'EC B · S5', photo:'assets/team/krishna.webp'}]]
+ ['Event Heads', [{n:'Sreya Sunil', bio:'Turns ideas into well-run quizzes and competitions, from the first plan to the final round.', li:'https://www.linkedin.com/in/sreya-sunil-3a12b132a/', c:'CS D · S5', photo:'assets/team/sreya.webp'}, {n:'Tani Elizabeth Jose', bio:'Brings energy to the event floor and makes sure every participant has a great time.', li:'https://www.linkedin.com/in/tanielizabethjose/', c:'IT · S7', photo:'assets/team/tani.webp'}]],
+ ['Creative & Design Heads', [{n:'Aleena M. Siju', bio:'Gives the club its look, designing posters and visuals that make maths eye-catching.', li:'https://www.linkedin.com/in/aleena-m-siju-8275a1338/', c:'CS A · S3', photo:'assets/team/aleena.webp'}, {n:'Yuktha Murali', bio:'Shapes the creative side of the club with designs that bring every event to life.', li:'https://www.linkedin.com/in/yuktha-murali-5766ba320/', c:'EC C · S5', photo:'assets/team/yuktha.webp'}]],
+ ['Documentation Heads', [{n:'Meera Rajeev', bio:"Captures every event in words and keeps a careful record of the club's journey.", li:'https://www.linkedin.com/in/meera-rajeev-5b69b237b/', c:'EC B · S3', photo:'assets/team/meera.webp'}, {n:'Vygha Rajesh', bio:"Documents the club's work and turns each event into a report worth reading.", li:'https://www.linkedin.com/in/vygha-rajesh-29400237b/', c:'EC C · S3', photo:'assets/team/vygha.webp'}]],
+ ['Media & Technical Team', [{n:'Nithya Sreekumar', bio:"Keeps the club's media buzzing, so no event goes unnoticed.", li:'https://www.linkedin.com/in/nithya-sreekumar-128a973b8/', c:'EC C · S3', photo:'assets/team/nithya.webp'}, {n:'Krishna Sankar S.', bio:'Handles the technical setup behind the scenes so every session runs without a glitch.', c:'EC B · S5', photo:'assets/team/krishna.webp'}]]
 ];
 const studentReps = [
- {n:'Shine Daniel', r:'4th Year Representative', c:'EC C · S7', photo:'assets/team/shine.webp'},
- {n:'Arsha Vinod', r:'3rd Year Representative', c:'CU · S5', photo:'assets/team/arsha.webp'},
- {n:'Pooja Ramesh', r:'2nd Year Representative', c:'CU · S3', photo:'assets/team/pooja.webp'}
+ {n:'Shine Daniel', bio:'Speaks for the final-year students and brings their ideas to the committee.', li:'https://www.linkedin.com/in/shine-daniel2/', r:'4th Year Representative', c:'EC C · S7', photo:'assets/team/shine.webp'},
+ {n:'Arsha Vinod', bio:"Represents the third-year students and makes sure their voice shapes the club's plans.", li:'https://www.linkedin.com/in/arsha-vinod-19a3a833b/', r:'3rd Year Representative', c:'CU · S5', photo:'assets/team/arsha.webp'},
+ {n:'Pooja Ramesh', bio:'Connects the second-year students with the club and encourages them to take part.', li:'https://www.linkedin.com/in/pooja-ramesh-920a3a375/', r:'2nd Year Representative', c:'CU · S3', photo:'assets/team/pooja.webp'}
 ];
 
 /* ---------- helpers ---------- */
@@ -842,7 +848,8 @@ const roleTxt = {
  'Documentation Heads':'Records every event and prepares the club’s reports.',
  'Media & Technical Team':'Runs the club’s social media, website and technical setup.'
 };
-const flip = (front, m, role, extra, cls) => `<div class="fc ${cls||''}" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(role)}. Show details"><div class="fc-in"><div class="fc-f">${front}</div><div class="fc-b"><b>${esc(m.n)}</b><span class="r">${esc(role)}</span><hr><p>${esc(roleTxt[role] || `Represents the ${role.split(' ')[0]} year students and brings their ideas to the committee.`)}</p>${extra||''}<span class="wm">${syms[(m.n.length) % syms.length]}</span></div></div></div>`;
+const liIco = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.6v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg>';
+const flip = (front, m, role, extra, cls) => `<div class="fc ${cls||''}" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(role)}. Show details"><div class="fc-in"><div class="fc-f">${front}</div><div class="fc-b"><b>${esc(m.n)}</b><span class="r">${esc(role)}</span><hr><p>${esc(m.bio || roleTxt[role] || '')}</p>${extra||''}${m.li ? `<a class="li" href="${esc(m.li)}" target="_blank" rel="noopener" aria-label="${esc(m.n)} on LinkedIn">${liIco}</a>` : ''}<span class="wm">${syms[(m.n.length) % syms.length]}</span></div></div></div>`;
 const syms = ['π','∑','∫','φ','∞','Δ','√','θ'];
 $('#teamGrid').innerHTML = `
  <div class="tgroup"><h3>Faculty coordinators</h3><div class="lead2">${faculty.map(m => flip(`<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><span class="badge">${esc(m.r)}</span><div class="meta2">${esc(m.mail)}</div></div></div>`, m, m.r, `<a class="mail" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`)).join('')}</div></div>
