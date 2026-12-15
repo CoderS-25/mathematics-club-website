@@ -252,6 +252,13 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 @media(hover:hover){.fc:hover .fc-in{transform:rotateY(180deg)}}
 @media(prefers-reduced-motion:reduce){.fc-in{transition:none}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.tgrid .fc{height:340px}
+.tc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:26px 18px;border-radius:24px;background:linear-gradient(160deg,#2f1c55,#1d1236);border:1px solid var(--line);height:100%}
+.tc .av{width:132px;height:132px;font-size:40px;margin-bottom:6px}
+.tc b{font-family:var(--serif);font-size:21px;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.tc .badge{margin:0;font-size:13px}
+.tc .tm{color:var(--mute);font-size:13.5px}
 .reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .reps .pc{flex-direction:column;text-align:center;gap:12px}
 .reps .pc .badge{margin-top:2px}
@@ -851,11 +858,13 @@ const roleTxt = {
 const liIco = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.6v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg>';
 const flip = (front, m, role, extra, cls) => `<div class="fc ${cls||''}" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(role)}. Show details"><div class="fc-in"><div class="fc-f">${front}</div><div class="fc-b"><b>${esc(m.n)}</b><span class="r">${esc(role)}</span><hr><p>${esc(m.bio || roleTxt[role] || '')}</p>${extra||''}${m.li ? `<a class="li" href="${esc(m.li)}" target="_blank" rel="noopener" aria-label="${esc(m.n)} on LinkedIn">${liIco}</a>` : ''}<span class="wm">${syms[(m.n.length) % syms.length]}</span></div></div></div>`;
 const syms = ['π','∑','∫','φ','∞','Δ','√','θ'];
+const hRole = g => g.replace(/Heads$/, 'Head');
+const tcard = (m, role, meta, extra) => flip(`<div class="tc">${av(m)}<b>${esc(m.n)}</b><span class="badge">${esc(role)}</span><span class="tm">${esc(meta)}</span></div>`, m, role, extra);
+const committee = [...leaders.map(m => [m, m.r]), ...heads.flatMap(([g, l]) => l.map(m => [m, hRole(g)]))];
 $('#teamGrid').innerHTML = `
- <div class="tgroup"><h3>Faculty coordinators</h3><div class="lead2">${faculty.map(m => flip(`<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><span class="badge">${esc(m.r)}</span><div class="meta2">${esc(m.mail)}</div></div></div>`, m, m.r, `<a class="mail" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`)).join('')}</div></div>
- <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="lead2">${leaders.map(m => flip(`<div class="pc big">${av(m)}<div><span class="badge" style="margin:0 0 8px">${esc(m.r)}</span><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div></div></div>`, m, m.r, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>
- <div class="tgroup"><div class="heads">${heads.map(([g, l]) => `<div class="hgrp"><h4>${esc(g)}</h4><div class="two">${l.map(m => flip(`<div class="mini">${av(m)}<div><b>${esc(m.n)}</b><span>${esc(m.c)}</span></div></div>`, m, g, `<span class="c">${esc(m.c)}</span>`, 'sm')).join('')}</div></div>`).join('')}</div></div>
- <div class="tgroup"><h3>Student representatives</h3><div class="reps">${studentReps.map(m => flip(`<div class="pc">${av(m)}<div><b>${esc(m.n)}</b><div class="meta2">${esc(m.c)}</div><span class="badge">${esc(m.r)}</span></div></div>`, m, m.r, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>`;
+ <div class="tgroup"><h3>Faculty coordinators</h3><div class="tgrid">${faculty.map(m => tcard(m, m.r, 'Department of Mathematics', `<a class="mail" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`)).join('')}</div></div>
+ <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="tgrid">${committee.map(([m, r]) => tcard(m, r, m.c, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>
+ <div class="tgroup"><h3>Student representatives</h3><div class="tgrid">${studentReps.map(m => tcard(m, m.r, m.c, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>`;
 $('#teamGrid').addEventListener('click', ev => { if (ev.target.closest('a')) return; const c = ev.target.closest('.fc'); if (c) c.classList.toggle('flip'); });
 $('#teamGrid').addEventListener('keydown', ev => { const c = ev.target.closest('.fc'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); c.classList.toggle('flip'); } });
 
