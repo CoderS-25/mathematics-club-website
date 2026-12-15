@@ -252,8 +252,13 @@ h3.sub{font-size:clamp(26px,3vw,34px);margin:0 0 20px}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 @media(hover:hover){.fc:hover .fc-in{transform:rotateY(180deg)}}
 @media(prefers-reduced-motion:reduce){.fc-in{transition:none}}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
-.tgrid .fc{height:340px}
+.trow{display:flex;flex-wrap:wrap;gap:52px 56px}
+.trow > .tgroup{flex:0 1 530px;min-width:0}
+.trow > .tgroup,.trow > .tgroup + .tgroup{margin-top:0}
+.trow + .trow,.trow + .tgroup{margin-top:52px}
+.tgrid{display:flex;flex-wrap:wrap;gap:20px}
+.tgrid .fc{width:min(100%,255px);height:340px}
+
 .tc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:26px 18px;border-radius:24px;background:linear-gradient(160deg,#2f1c55,#1d1236);border:1px solid var(--line);height:100%}
 .tc .av{width:132px;height:132px;font-size:40px;margin-bottom:6px}
 .tc b{font-family:var(--serif);font-size:21px;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
@@ -860,10 +865,10 @@ const flip = (front, m, role, extra, cls) => `<div class="fc ${cls||''}" tabinde
 const syms = ['π','∑','∫','φ','∞','Δ','√','θ'];
 const hRole = g => g.replace(/Heads$/, 'Head');
 const tcard = (m, role, meta, extra) => flip(`<div class="tc">${av(m)}<b>${esc(m.n)}</b><span class="badge">${esc(role)}</span><span class="tm">${esc(meta)}</span></div>`, m, role, extra);
-const committee = [...leaders.map(m => [m, m.r]), ...heads.flatMap(([g, l]) => l.map(m => [m, hRole(g)]))];
 $('#teamGrid').innerHTML = `
- <div class="tgroup"><h3>Faculty coordinators</h3><div class="tgrid">${faculty.map(m => tcard(m, m.r, 'Department of Mathematics', `<a class="mail" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`)).join('')}</div></div>
- <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="tgrid">${committee.map(([m, r]) => tcard(m, r, m.c, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>
+ <div class="trow"><div class="tgroup"><h3>Faculty coordinators</h3><div class="tgrid">${faculty.map(m => tcard(m, m.r, 'Department of Mathematics', `<a class="mail" href="mailto:${esc(m.mail)}">${esc(m.mail)}</a>`)).join('')}</div></div>
+ <div class="tgroup"><h3>Executive Committee 2026–27</h3><div class="tgrid">${leaders.map(m => tcard(m, m.r, m.c, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div></div>
+${[heads.slice(0, 2), heads.slice(2)].map(pair => ` <div class="trow">${pair.map(([g, l]) => `<div class="tgroup"><h3>${esc(g)}</h3><div class="tgrid">${l.map(m => tcard(m, hRole(g), m.c, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>`).join('')}</div>`).join('\n')}
  <div class="tgroup"><h3>Student representatives</h3><div class="tgrid">${studentReps.map(m => tcard(m, m.r, m.c, `<span class="c">${esc(m.c)}</span>`)).join('')}</div></div>`;
 $('#teamGrid').addEventListener('click', ev => { if (ev.target.closest('a')) return; const c = ev.target.closest('.fc'); if (c) c.classList.toggle('flip'); });
 $('#teamGrid').addEventListener('keydown', ev => { const c = ev.target.closest('.fc'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); c.classList.toggle('flip'); } });
